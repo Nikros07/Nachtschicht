@@ -29,26 +29,32 @@ Lies dann `CLAUDE.md` (die Regeln!), `ARCHITEKTUR.md`, `NACHT-TODO.md`, die erst
 
 ## Schritt 1 — Testen
 
-Diese vier Befehle, genau so, Ergebnis jeweils festhalten:
+Erst stempeln, dann die ganze Prüfliste mit einem Befehl, Ergebnis festhalten:
 
 ```
-node tools/pruefe.js        # 10 Seiten, Syntax + doppelte Namen — erwartet: alle OK
-node test/kampf.test.js     # erwartet: 22 bestanden, 0 fehlgeschlagen
-node tools/flagcheck.js     # Entscheidungen, die verpuffen — Zahl 'verloren' notieren
-node tools/nachttest.js     # jede Seite 60 s Zufallstasten + 300 s Nichtstun; Exit 1 bei hartem Fehler
+python3 tools/version.py    # Stempel (aendert nur, wenn noetig)
+node tools/pruefliste.js    # ALLE Pruefungen parallel (~20 s): pruefe.js (Syntax, Namen, Ladereihenfolge),
+                            # nachttest.js (jede Seite 60 s Zufall + 300 s Nichtstun, Vertrag), Gewinn-Bots
+                            # (jedes Level noch gewinnbar), flagcheck.js (inkl. Tippfehler in wenn/tu),
+                            # jeder test/*.test.js, version.py --pruefen, launchcheck.js
+                            # erwartet: "alle ... Pruefungen gruen"
+node tools/flagcheck.js     # Zahl 'verloren' notieren (steht auch in der Pruefliste, hier nur ablesen)
 ```
+
+Bei Rot zeigt `pruefliste.js` die letzten 15 Zeilen der Prüfung; einzeln nachstarten geht wie gewohnt.
 
 Notiere die Nichtstun-Zahlen je Level (Ereignisse, letztes bei) und vergleiche sie mit
 dem Vortag. Referenz vom 1.10.2026: Club 4 Ereignisse, letztes bei 107 s; Level 4 null.
 
 **Was du nicht prüfen kannst** — im Bericht ausdrücklich ausweisen, nie als grün
-melden: Pixel, leere Bildzeilen, Layout, Ton, `runner.html`, echte Geräte. Schätze
-nichts davon.
+melden: Ton und echte Geräte. Pixel und Layout nur, wenn die Umgebung ein headless Chromium
+(Playwright) hat; dann mit Screenshot belegen, sonst als ungeprüft melden. Leere Bildzeilen
+misst `nachttest.js` als Näherung. Schätze nichts davon.
 
 ## Schritt 2 — Bericht und Funde
 
-Schreibe `NACHT-BERICHT.md` neu: Datum (`date +%F`), Start-Commit, Tabelle der vier
-Prüfungen, Nichtstun-Zahlen, Vergleich mit dem Vortag, Funde, Abschnitt „Nicht geprüft".
+Schreibe `NACHT-BERICHT.md` neu: Datum (`date +%F`), Start-Commit, Tabelle der Prüfungen aus `pruefliste.js` (je ok/FEHLER),
+Nichtstun-Zahlen, Vergleich mit dem Vortag, Funde, Abschnitt „Nicht geprüft".
 Nur Gemessenes und Gesehenes.
 
 Trage jeden **neuen, belegten** Fund in `NACHT-TODO.md` unter „Offen" ein, im Format der
@@ -85,9 +91,9 @@ Punkt „Nachttest: Software-Canvas" selbst ist erlaubt (er ändert nur `tools/n
 2. **Kleinster Eingriff**, der das Kriterium erfüllt. Nichts ohne Grund umbauen.
    Regeln aus `CLAUDE.md`: deutsch, keine ES-Module, keine Umlaute auf dem Canvas,
    Stellschrauben in den `TUNE`-Block, `S.t` ist die Spielzeit.
-3. **Prüfen:** `pruefe.js`, `kampf.test.js`, `nachttest.js --kurz`, `flagcheck.js`
-   (verloren darf nicht steigen). Nach jeder Änderung in `nacht/` zusätzlich
-   `python3 tools/version.py` (oder `python`). Dann das „Fertig wenn" erneut messen.
+3. **Prüfen:** nach jeder Änderung an Seiten oder in `nacht/` erst `python3 tools/version.py`,
+   dann `node tools/pruefliste.js` (muss grün sein; `flagcheck` verloren darf nicht steigen).
+   Dann das „Fertig wenn" erneut messen.
 4. **Grün:** ein Commit pro Punkt. Nur geänderte Dateien einzeln mit `git add <Datei>`,
    **nie** `git add -A` oder `git add .`. Deutsche Nachricht, die erklärt **warum**, mit
    Messzahl vorher/nachher und der Co-Authored-By-Zeile. Punkt in `NACHT-TODO.md` nach
