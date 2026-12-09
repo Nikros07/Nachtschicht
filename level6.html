@@ -152,9 +152,10 @@ const TUNE = {
   /* (11) KULISSE - traumhafte Waende. Je Raum ein weicher Verlauf, halb durchscheinende
      Erinnerungs-Gegenstaende (art 'e') und Spuren der Afterhour (art 's'), dazu ruhig
      treibender Staub. Alles wird einmal gebacken (verlauf-Cache 'ort6'), nur der Staub
-     lebt. Freihalten: y 20-56 (Uhren, Raumname, Listen), Tueren/Sofas/Sprites auf dem Boden.
+     lebt. Freihalten: y 20-56 (Raumname, Listen); Uhren darunter, y 58-69, Tueren/Sofas/Sprites auf dem Boden.
      Pro Ding: art, x, y (obere linke Ecke), dazu w/h/n je nach Art. */
   kulisse:{
+    uhrY:         58,    // Oberkante der Wanduhren: unter Erinnerungsliste (bis y 41) und Raumname (y 50-55)
     ueberblend:   46,    // Breite des weichen Uebergangs zwischen zwei Raeumen (px, je Seite)
     obenDunkel:   .5,    // Deckenschatten (Alpha) ganz oben an der Wand
     glanzAlpha:   .17,   // Lichtfleck mitten in jedem Raum
@@ -1168,9 +1169,10 @@ function zeichneFlur(){
 
   /* Wanduhren: alle stehen auf 17:30 */
   for(const ux of UHREN){
-    ctx.fillStyle='#0d0a14'; ctx.fillRect(ux-12,34,24,11);
-    ctx.fillStyle='#d8d2c0'; ctx.fillRect(ux-11,35,22,9);
-    text(UHR_ZEIT,ux-textW(UHR_ZEIT)/2,37,'#1d1830');
+    const uy=TUNE.kulisse.uhrY;
+    ctx.fillStyle='#0d0a14'; ctx.fillRect(ux-12,uy,24,11);
+    ctx.fillStyle='#d8d2c0'; ctx.fillRect(ux-11,uy+1,22,9);
+    text(UHR_ZEIT,ux-textW(UHR_ZEIT)/2,uy+3,'#1d1830');
   }
 
   const liste=[];
