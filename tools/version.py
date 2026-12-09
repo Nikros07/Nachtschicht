@@ -29,6 +29,16 @@ Spiel schon besucht hat, sieht die Aenderung nie. Deshalb:
 meldet (Exit 1), wenn sich Dateien seit dem letzten Stempeln geaendert haben, wenn
 die PRECACHE-Liste nicht zu den vorhandenen Dateien passt oder ein Stempel von BUILD
 abweicht. Aendert nichts.
+
+Nach einem Merge mit Konflikten:
+
+  python tools/version.py --konflikte
+
+Jeder Stempel-Lauf aendert alle Seiten, darum kollidieren zwei Branches beim Merge in
+jeder Seite. Dieser Schalter loest nur Konfliktbloecke auf, in denen sich beide Seiten
+ausschliesslich in Stempeln unterscheiden (?v=, GERAET.build, BUILD, INHALT, PRECACHE-
+Liste); er nimmt dort die eigene Seite. Andere Konflikte bleiben stehen und werden
+gemeldet (Exit 1). Sind alle Dateien frei von Konflikten, wird danach neu gestempelt.
 """
 import glob, hashlib, io, os, re, sys, time
 
@@ -192,7 +202,49 @@ def pruefen():
     return 1 if probleme else 0
 
 
+KONFLIKT = re.compile(r'^<<<<<<< [^\n]*\n(.*?)^=======\r?\n(.*?)^>>>>>>> [^\n]*\n', re.S | re.M)
+
+def ohne_stempel(t):
+    """Text ohne alles, was version.py selbst schreibt - zum Vergleich zweier Konfliktseiten."""
+    t = re.sub(r'\?v=[0-9]+', '', t)
+    t = BUILD_IN_JS.sub(r'\1\3', t)
+    t = BUILD_IN_SW.sub(r'\1\3', t)
+    t = INHALT_IN_SW.sub(r'\1\3', t)
+    t = re.sub(r"^\s*'[^'\n]*',?\s*$", '', t, flags=re.M)   # Zeilen der PRECACHE-Liste
+    return t
+
+def konflikte():
+    dateien = seiten() + ['sw.js', 'nacht/geraet.js']
+    offen = 0
+    for d in dateien:
+        if not os.path.isfile(d):
+            continue
+        text = lies(d)
+        if '<<<<<<< ' not in text:
+            continue
+        rest = []
+        def loese(m):
+            if ohne_stempel(m.group(1)) == ohne_stempel(m.group(2)):
+                return m.group(1)
+            rest.append(m.group(0).count('\n'))
+            return m.group(0)
+        neu = KONFLIKT.sub(loese, text)
+        if neu != text:
+            schreibe(d, neu)
+        if rest:
+            offen += len(rest)
+            print('!!  %s: %d Konflikt(e) mit echtem Inhalt - von Hand loesen' % (d, len(rest)))
+        else:
+            print('ok  %s: nur Stempel-Konflikte, eigene Seite genommen' % d)
+    if offen:
+        return 1
+    stempeln()
+    return 0
+
+
 if __name__ == '__main__':
+    if '--konflikte' in sys.argv:
+        sys.exit(konflikte())
     if '--pruefen' in sys.argv:
         sys.exit(pruefen())
     stempeln()
