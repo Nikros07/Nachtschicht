@@ -287,6 +287,27 @@ const TUNE = {
     rohre:         [30,100],
     kaefig:        [1240,1300],
     notausgang:    [1342,64,18,9],
+    /* Raucherecke, Klos, Hinterausgang: Boden und Dekor (vorgezeichnet; nur Glut und Neon ueber FX) */
+    decke:         {3:[10,'#c8501e22'],4:[14,'#c8f0f018'],5:[8,'#48e08a18']},   // Deckenband je Bereich: Streifenbreite, Farbe
+    pflaster:      [11,5,'#ffffff12'],    // Raucherecke-Boden: Steinbreite, Bandhoehe, Aufhellung jedes zweiten Steins
+    stehtische:    [934,1004],            // Raucherecke: x der Stehtische
+    plakate:       [[928,40,'#c2306e'],[1016,44,'#2a9ec4'],[1040,40,'#c9a232']],   // x, y, Farbe
+    rauchNeon:     [894,34,'RAUCHEN','#ff3d8b'],   // Neonschrift: x, y, Text, Farbe
+    rauchNeonA:    [.55,.9],              // Alpha-Spanne des Neons
+    rauchNeonHz:   .5,
+    raucher:       [[928,'#080c0b'],[1010,'#080c0b']],   // Stehende am Tisch: x, Farbe (je mit Glut)
+    glut:          [[933,114],[1015,114]],   // Zigarettenglut: x, y
+    glutHz:        .8,
+    kloFliese:     [12,'#ffffff0e'],      // Klos: Schachbrett-Boden, Kantenlaenge, Aufhellung
+    becken:        [1102,1114,1126],      // Waschbeckenreihe: x
+    kloSchilder:   [[1064,'HERREN'],[1161,'DAMEN']],
+    kloSchildY:    47,                    // Hoehe der Tuerschilder (ueber dem Raumnamen)
+    schlange:      [1146,1156],           // Wartende vor der Damentoilette: x
+    graffiti:      [[1074,80,'#ff3d8b'],[1170,88,'#42d9ff']],   // Kritzel auf den Kabinentueren: x, y, Farbe
+    beton:         [22,'#ffffff0d'],      // Hinterausgang: Plattenbreite, Aufhellung jeder zweiten Platte
+    container:     [1208,40,26],          // Muellcontainer: x, Breite, Hoehe
+    kisten:        [[1264,0],[1278,0],[1271,1],[1368,0],[1382,0]],   // Getraenkekisten: x, Lage (0 unten)
+    hintertuer:    [1340,22,48],          // angelehnte Tuer: x, Breite, Hoehe (Strassenlicht im Spalt)
   },
 
   rang: {
@@ -1861,6 +1882,23 @@ function ortEbene5(){
     for(const o of ORTE){ if(o.fliesen) continue;
       for(let y=hi+9;y<H;y+=9) for(let x=o.von+((y>>1)%14);x<o.bis;x+=14) r(x,y,7,1,'#00000033'); }
 
+    /* Boden der drei hinteren Bereiche: Pflaster, Schachbrett, Betonplatten (Kanten tragen die Bildzeilen) */
+    { const hs=hi+1;
+      const [pw,ph,pc]=O.pflaster, c3=ORTE[3];
+      for(let y=hs,z=0;y<H;y+=ph,z++) for(let x=c3.von-((z&1)?pw>>1:0),i=0;x<c3.bis;x+=pw,i++){
+        if((i+z)%2) r(Math.max(x,c3.von),y,Math.min(pw,c3.bis-Math.max(x,c3.von)),Math.min(ph,H-y),pc); }
+      const [kf,kc]=O.kloFliese, c4=ORTE[4];
+      for(let y=hs,z=0;y<H;y+=kf,z++) for(let x=c4.von,i=0;x<c4.bis;x+=kf,i++)
+        if((i+z)%2) r(x,y,Math.min(kf,c4.bis-x),Math.min(kf,H-y),kc);
+      const [bb,bc]=O.beton, c5=ORTE[5];
+      for(let y=hs,z=0;y<H;y+=bb+4,z++) for(let x=c5.von-((z&1)?bb>>1:0),i=0;x<c5.bis;x+=bb,i++){
+        if(i%2) r(Math.max(x,c5.von),y,Math.min(bb,c5.bis-Math.max(x,c5.von)),Math.min(bb+4,H-y),bc);
+        r(Math.max(x,c5.von),y,1,Math.min(bb+4,H-y),'#00000044'); }
+      /* Deckenband */
+      for(const k in O.decke){ const o=ORTE[k], [sb,sc]=O.decke[k];
+        for(let x=o.von+3;x<o.bis-3;x+=sb) r(x,19,sb>>1,6,sc); }
+    }
+
     /* ---- EINGANG (0-170): Portal mit Strassenlicht, Garderobe, Seil, Polaroids */
     { const e=ORTE[0], tx=O.tuer;
       r(tx[0]-2,tx[1]-2,tx[2]+4,hi-tx[1]+2,P.fuge);
@@ -1953,6 +1991,12 @@ function ortEbene5(){
       r(w[0]+w[2]/2,w[1],1,w[3],P.fuge); r(w[0],w[1]+w[3]/2,w[2],1,P.fuge);
       const L=O.laterne; r(L[0],L[1],1,6,P.stahlLicht); r(L[0]-2,L[1]+6,5,3,'#ffcf6a');
       glanz(L[0]-34,L[1]-8,69,62,'255,190,80',.34); kegel(L[0],L[1]+9,5,40,hi-L[1]-14,'255,190,80',.16);
+      /* Plakate, Stehtische */
+      O.plakate.forEach(([px,py,pc],i)=>{ r(px,py,14,20,'#d8d0c0'); r(px+1,py+1,12,18,pc); r(px+3,py+4,8,1,'#ffffff55'); r(px+3,py+8,6,1,'#ffffff33');
+        r(px+3,py+12,7,3,'#00000055'); r(px,py,14,1,'#ffffff44'); });
+      for(const tx of O.stehtische){ r(tx-8,hi-14,16,2,P.stahlLicht); r(tx-8,hi-12,16,1,'#00000088'); r(tx,hi-11,2,11,P.stahl); r(tx-4,hi-1,10,1,P.stahl);
+        r(tx-5,hi-16,2,2,'#e8e0d0'); r(tx+3,hi-16,2,2,'#c8501e'); }
+      for(let i=0;i<14;i++){ const sx=c.von+6+i*14+(hash5(i)%5); r(sx,hi+10+(hash5(i+3)%36),2,1,'#d8d0c0'); }
       for(const ax of O.aschen){ r(ax,hi-12,1,12,P.stahl); r(ax-2,hi-13,5,2,P.stahlLicht); r(ax-1,hi-12,3,1,'#c8501e'); }
     }
 
@@ -1964,6 +2008,10 @@ function ortEbene5(){
       r(m[0]+2,m[1]+2,2,m[3]-4,'#ffffff22'); r(m[0]+6,m[1]+2,1,m[3]-4,'#ffffff12');
       const l=O.roehre; r(l[0],l[1],l[2],2,'#d8f0f0'); strahl(l[0]-6,l[1]+2,l[2]+12,60,'200,235,235',.16);
       for(const dx of O.kloTueren){ r(dx,64,16,hi-64,'#10161c'); r(dx,64,16,1,P.stahlLicht); r(dx+3,hi-30,10,1,'#ffffff18'); r(dx+12,92,2,2,P.messing); }
+      /* Waschbeckenreihe unter dem Spiegel */
+      for(const bx of O.becken){ r(bx-1,hi-24,12,2,P.stahlLicht); r(bx,hi-22,10,5,'#c8d8dc'); r(bx+1,hi-21,8,3,'#5a7880'); r(bx+4,hi-17,2,12,'#8a9aa0'); r(bx+4,hi-26,2,3,P.stahlLicht); r(bx+3,hi-27,5,1,P.stahlLicht); }
+      /* Graffiti auf den Kabinentueren */
+      for(const [gx,gy,gc] of O.graffiti){ for(let i=0;i<9;i++) r(gx+2+i,gy+((i%3===1)?-2:(i%3===2)?2:0),1,2,gc); r(gx+3,gy+6,7,1,gc+'aa'); r(gx+6,gy+9,1,4,gc+'88'); }
       r(O.waschPfeife[0],O.waschPfeife[1],2,hi-O.waschPfeife[1]-3,P.stahlLicht);
     }
 
@@ -1974,6 +2022,21 @@ function ortEbene5(){
         for(let x=h.von+16;x<h.bis;x+=40) r(x,py-1,3,5,P.stahlLicht); }
       for(const lx of O.kaefig){ r(lx-3,38,7,6,'#0a0c14'); r(lx-2,39,5,4,'#c8e4ff');
         glanz(lx-30,30,61,70,'150,190,255',.26); kegel(lx,44,6,44,hi-48,'150,190,255',.12); }
+      /* Muellcontainer */
+      { const [cx,cb,ch]=O.container; r(cx,hi-ch,cb,ch,'#1d4a35'); r(cx-1,hi-ch-3,cb+2,3,'#2d7a52'); r(cx-1,hi-ch-3,cb+2,1,'#ffffff44');
+        for(let x=cx+4;x<cx+cb-2;x+=5) r(x,hi-ch+3,1,ch-5,'#00000066');
+        r(cx+2,hi-2,4,2,'#05080a'); r(cx+cb-6,hi-2,4,2,'#05080a'); r(cx,hi-ch+2,cb,1,'#ffffff22'); }
+      /* Getraenkekisten: gestapelt */
+      for(const [kx,lage] of O.kisten){ const ky=hi-10-lage*10;
+        r(kx,ky,13,10,'#7a5530'); r(kx,ky,13,1,'#a8803e'); r(kx,ky+9,13,1,'#00000066');
+        for(let x=kx+2;x<kx+13;x+=3) r(x,ky+2,1,6,'#00000055');
+        for(let x=kx+1;x<kx+12;x+=3) r(x,ky+2,2,3,O.flaschen[(x+lage)%O.flaschen.length]); }
+      /* Angelehnte Hintertuer: Spalt mit Strassenlicht */
+      { const [dx,dw,dh]=O.hintertuer, dy=hi-dh;
+        r(dx-2,dy-2,dw+4,dh+2,P.fuge); r(dx,dy,dw,dh,'#0a0e18');
+        r(dx,dy,3,dh,'#c8dcff'); r(dx+3,dy,1,dh,'#8aa6d8'); r(dx+dw-4,dy+4,2,2,P.messing);
+        strahl(dx-6,dy,14,dh,'170,200,255',.28);
+        kegel(dx+6,hi,8,40,30,'170,200,255',.20); }
       const n=O.notausgang; r(n[0]-1,n[1]-1,n[2]+2,n[3]+2,P.fuge); r(n[0],n[1],n[2],n[3],'#12683a');
       r(n[0]+2,n[1]+2,n[2]-4,1,P.gruen); r(n[0]+2,n[1]+n[3]-3,n[2]-4,1,P.gruen); r(n[0]+n[2]/2,n[1]+2,1,n[3]-4,P.gruen);
       glanz(n[0]-14,n[1]-8,n[2]+28,n[3]+16,'72,224,138',.22);
@@ -2079,6 +2142,18 @@ function zeichneOrt5(kx){
     ctx.globalAlpha=d.a; ctx.drawImage(dunstBild5('dunst5'+d.rgb+d.b,d.b,d.h,d.rgb,1),Math.round(d.x-d.b/2+dr),d.y);
   }
   ctx.globalAlpha=1;
+  /* Raucherecke: Raucher am Stehtisch mit Glut (Glut atmet langsam), Neonschrift */
+  for(const [rx,rc] of O.raucher){ if(!sicht(rx,10)) continue; sprite(SIL5[0],rx-4,hi-2-SIL5[0].length,1,rc); }
+  { const gl=ruhig?.8:.7+Math.sin(S.t*FX.hz(O.glutHz)*6.283)*.3;
+    for(const [gx,gy] of O.glut){ if(!sicht(gx,4)) continue;
+      ctx.globalAlpha=gl*.35; ctx.fillStyle='#ff7a2a'; ctx.fillRect(gx-1,gy-1,4,3);
+      ctx.globalAlpha=gl; ctx.fillRect(gx,gy,2,1); ctx.fillStyle='#ffd070'; ctx.fillRect(gx,gy,1,1); }
+    ctx.globalAlpha=1; }
+  { const [nx,ny,nt,nc]=O.rauchNeon, a=ruhig?O.rauchNeonA[1]:O.rauchNeonA[0]+(O.rauchNeonA[1]-O.rauchNeonA[0])*(Math.sin(S.t*FX.hz(O.rauchNeonHz)*6.283)*.5+.5);
+    if(sicht(nx,50)){ ctx.globalAlpha=.18; ctx.fillStyle=nc; ctx.fillRect(nx-3,ny-3,nt.length*5+5,13); ctx.globalAlpha=a; text(nt,nx,ny,nc); ctx.globalAlpha=1; } }
+  /* Klos: Schilder, Schlange vor der Damentoilette */
+  for(const [sx,st] of O.kloSchilder){ if(sicht(sx,40)) text(st,sx,TUNE.ort.kloSchildY,'#c8f0f0'); }
+  for(const qx of O.schlange){ if(sicht(qx,10)) sprite(SIL5[0],qx-4,hi-2-SIL5[0].length,1,'#080c10'); }
   /* Rauch steigt in der Raucherecke auf (Schleife aus Zeit und Index, still unter ruhig) */
   for(let i=0;i<O.rauch.n;i++){
     const R=O.rauch, x=R.x0+i*R.abst+(hash5(i)%7), z=ruhig?(i*.37)%1:((S.t*R.tempo/R.h+i*.29)%1);
