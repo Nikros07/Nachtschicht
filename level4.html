@@ -441,7 +441,8 @@ let linksAn=false, rechtsAn=false, hochAn=false, runterAn=false, rolleGedrueckt=
 /* Was P in diesem Level heisst. nacht/eingabe.js ruft es auf. */
 /* Eigene Fassung (nicht pauseTasteSpiel aus nacht/hud.js): dieses Level hat mehrere Spielmodi. */
 function pauseTaste(){
-  if(S.modus==='kampf'||S.modus==='pause') S.modus=S.modus==='kampf'?'pause':'kampf';
+  if(S.modus==='pause'){ S.modus=S.vorPause||'kampf'; S.vorPause=null; return; }
+  if(S.modus==='kampf'||S.modus==='schlange'){ S.vorPause=S.modus; S.modus='pause'; }
 }
 
 addEventListener('keydown',e=>{
@@ -1153,6 +1154,8 @@ function hud(){
 function zeichneAnsage(){
   if(!(S.ansageT>0)) return;
   ctx.globalAlpha=Math.min(1,S.ansageT/0.3);
+  /* Dunkles Band dahinter: sonst laufen die Leuchtschilder der Fassade durch die Schrift. */
+  ctx.fillStyle='#08060ff0'; ctx.fillRect(0,H/2-32,W,52);
   textGlowC(S.ansage,H/2-26,P.gold,3);
   textC(S.ansageSatz,H/2+6,P.weiss);
   ctx.globalAlpha=1;
@@ -1203,7 +1206,7 @@ function zeichneIntro(){
   zeichneUeberspringen(S.skipT,INTRO_SKIP);
 }
 function zeichneSchlange(){
-  if(S.modus==='schlange'&&S.kappeT>0&&!gespraechAktiv()){
+  if((S.modus==='schlange'||(S.modus==='pause'&&S.vorPause==='schlange'))&&S.kappeT>0&&!gespraechAktiv()){
     const zl=S.kappeText.split('|').length;
     const h=zl*8+10, y=Math.round(H/2-h/2);
     ctx.fillStyle='#08060fe6'; ctx.fillRect(0,y,W,h);
