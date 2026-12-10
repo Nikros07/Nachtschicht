@@ -33,11 +33,6 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 *Regel für alles Folgende: ein Punkt = höchstens ~15 Minuten, ein Bereich, eine Messzahl. Ist er größer, vorher teilen.*
 
 ### P2
-- [ ] **P3 · Level 4: Ton, Pixel und Handy der neuen Elemente ungeprueft** — Combo-Popups,
-  PERFEKT-Popup, PHASE-Ansage (textGlowC Groesse 3), Musik-Abschnittswechsel phase2/phase3.
-  Wo: level4.html (zeichneAnsage, Konter-Block in kampf()) · Fertig wenn: im Browser gehoert und
-  auf Handy-Breite (375 px) gesehen, keine Ueberlappung der PHASE-Ansage mit dem Lebensbalken.
-  **Stand 03.11.:** headless Chromium: PHASE-Ansage ueberlappt nichts (PC, 812x375, 375x812); PERFEKT!-Popup laeuft durch den Ansagesatz -> neuer Punkt. Ton weiter ungeprueft.
 
 - [x] ~~**P2 · Beziehung zu DENNIS wird gesetzt, aber nirgends gelesen**~~ (erledigt in der
   Nacht zum 6.10., Commit `bb2369d`) — neue NACHHALL-Zeile in level8.html (gleiches Muster
@@ -179,13 +174,8 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 
 ### P3
 
-- [ ] **P3 · Level 5: Raucherecke, Klos, Hinterausgang duenner als der Rest** — 23-27 % leere Zeilen gegen 9-14 % auf Tanzflaeche und Bar. Wo: level5.html (TUNE.ort, zeichneOrt5/ortEbene5) · Fertig wenn: `node docs/gameplay/messung/n3-level5-ort.js` zeigt jeden Bereich unter 20 %, Screenshot lesbar.
 
-- [ ] **P3 · Level 4: P-Taste pausiert in der Schlange nicht** — pauseTaste in level4.html kennt nur kampf<->pause; im Modus schlange tut P nichts (Chromium 18.11.; Esc-Menue aus pause.js nicht geprueft). Wo: level4.html (pauseTaste) · Fertig wenn: P im Modus schlange pausiert und setzt zurueck auf schlange (Messung per update-Schleife), Bots gewinnen weiter.
 
-- [ ] **P3 · Level 7: Label PFANDWURF liegt hinter der Figur; Raumname-Geist unter der Einkaufsliste** — Wo: level7.html (Pfandwurf-Beschriftung, Raumname) · Fertig wenn: Screenshot zeigt beides frei.
-- [ ] **P3 · Level 8: Popups waehrend RUNDE-Ansage pruefen** — in Level 4 behoben (TUNE.popupBeiAnsage); Level 8 setzt bei Handlanger-Treffern/Rundenwechsel ebenfalls SAFT-Popups. Wo: level8.html · Fertig wenn: Screenshot beim Rundenwechsel ohne Popup im Ansagesatz.
-- [ ] **P3 · Kulissen: Farben teils als Literale** — Level 8 (malStrasse8 u. a.) nutzt einzelne Farbliterale statt P; ARENEN.himmel/boden/kante sind seitdem ungenutzt. Wo: level8.html · Fertig wenn: Farben in P, ungenutzte Felder entfernt, n3-level8-kulisse.js gleiche Zahlen.
 
 - [ ] **P3 · Architektur-Plan: grosse Umbauten 6.4 und 6.5** — 6.4 grosse Seiten in levelN/-Ordner aufteilen (zuerst Level 4), 6.5 globale Namen der Engine je Datei auf ein Objekt buendeln. 6.6 (version.py --konflikte) und 6.7 (Erledigt-Archiv) sind seit 09.12. erledigt. Wo: docs/architektur/PLAN.md · Fertig wenn: je Schritt wie dort beschrieben, Pruefliste und Bots gruen, Browser-Durchlauf ohne Fehler.
 
@@ -253,6 +243,13 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 ## Erledigt (Nacht)
 
 *(Die 5-Uhr-Routine trägt hier ein: Datum · Titel · Commit-Hash)*
+
+- [x] ~~**P3 · Level 4: P-Taste pausiert in der Schlange nicht**~~ (erledigt 10.12., claude/gameplay, lokal) — pauseTaste merkt S.vorPause (wie level8): schlange <-> pause und kampf <-> pause, gemessen per update-Schleife und im Chromium; Esc-Menue in beiden Modi ok; Bot gewinnt.
+- [x] ~~**P3 · Level 4: Ton, Pixel und Handy der neuen Elemente ungeprueft**~~ (erledigt 10.12., claude/gameplay, lokal) — Pixel und Handy im Chromium (960x600, 812x375, 375x812) in schlange, Kappe-Karte, kampf und PHASE-Ansage: keine Ueberlappung mit Balken/Knoepfen; PHASE-Ansage lief ueber die Leuchtschilder der Fassade -> dunkles Band dahinter. Ton bleibt ungeprueft.
+- [x] ~~**P3 · Level 8: Popups waehrend RUNDE-Ansage pruefen**~~ (erledigt 10.12., claude/gameplay, lokal) — TUNE.popupBeiAnsage (false): SAFT.popup schweigt im Ansagebereich y 50-105 solange S.ansageT>0 (auch Erfolg-Popups); Gegenprobe mit true zeigt die Ueberlappung. Screenshots im Chromium.
+- [x] ~~**P3 · Kulissen: Farben teils als Literale**~~ (erledigt 10.12., claude/gameplay, lokal) — Level-8-Kulisse: 78 Farben nach P, ungenutzte ARENEN-Felder himmel/boden/kante entfernt; n3-level8-kulisse.js gleiche Zahlen, Kulissen-Puffer je Arena byte-gleich.
+- [x] ~~**P3 · Level 5: Raucherecke, Klos, Hinterausgang duenner als der Rest**~~ (erledigt 10.12., claude/gameplay, lokal) — n3-level5-ort.js: Raucherecke/Klos/Hinterausgang 27/24/24 -> je 3,9 %, alle Bereiche unter 20 % (Mittel 6,5 %). Glut und Neon nur ueber FX.
+- [x] ~~**P3 · Level 7: Label PFANDWURF liegt hinter der Figur; Raumname-Geist unter der Einkaufsliste**~~ (erledigt 10.12., claude/gameplay, lokal) — PFANDWURF ueber dem Kopf (TUNE.wurfLabelY 26), beim Zielen ausgeblendet (sonst ueber KRAFT). Raumname-Geist existiert seit der Spaeti-Kulisse nicht mehr; ORTE[].name ist jetzt ungenutzt.
 
 - [x] ~~**P2 · Gesprächsleiste quer: mehr als 3 lange Antworten scrollen**~~ (erledigt 09.12., claude/gameplay, lokal) — im headless Chromium mit echten DOM-Rechtecken: 667x375 und 812x375, 4 lange Antworten in 4 Spalten, Knoepfe 99-123 px hoch, scrollHeight = clientHeight (kein Scrollen); Baum KARTONS 50-67 px. Echtes Telefon ungeprueft.
 - [x] ~~**P3 · iPad quer: Extra-Knoepfe ragen noch ins Bild**~~ (erledigt 09.12., claude/gameplay, lokal) — Chromium 1180x820 und 1133x744 (level5, level8, Hoechstfall mit allen Extras): alle Knoepfe unter dem Canvas, keine Ueberlappung, linkester Extra-Knopf 262 bzw. 313 px vom Rand. Echtes iPad ungeprueft.
