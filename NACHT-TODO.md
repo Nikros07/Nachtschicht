@@ -177,7 +177,8 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 
 
 
-- [ ] **P3 · Architektur-Plan: grosse Umbauten 6.4 und 6.5** — 6.4 grosse Seiten in levelN/-Ordner aufteilen (zuerst Level 4), 6.5 globale Namen der Engine je Datei auf ein Objekt buendeln. 6.6 (version.py --konflikte) und 6.7 (Erledigt-Archiv) sind seit 09.12. erledigt. Wo: docs/architektur/PLAN.md · Fertig wenn: je Schritt wie dort beschrieben, Pruefliste und Bots gruen, Browser-Durchlauf ohne Fehler.
+- [ ] **P3 · Architektur-Plan 6.4: weitere grosse Level aufteilen** — Level 4 liegt seit 10.12. in level4/ (tune, daten, logik, zeichnen; Werkzeuge kennen levelN/ ueber tools/seitenquelle.js). Naechste Kandidaten nach Groesse: index.html, level5.html, level8.html. Wo: Seite + levelN/ · Fertig wenn: je Level nachttest-Ausgabe und Bot-Zahlen gleich, Chromium-Bilder pixelgleich (Muster: Probelauf Level 4), pruefliste gruen.
+- [ ] **P3 · Architektur-Plan 6.5: globale Namen der Engine buendeln** — je Engine-Datei ein Objekt (wie PAUSE, WERTUNG, SAFT). Wo: nacht/*.js · Fertig wenn: siehe docs/architektur/PLAN.md 6.5.
 
 
 - [x] ~~**P3 · Bahn oder Bus?**~~ (erledigt in der Sitzung 3.-5.10., Commit 427135a: überall Bus) — Intro sagt Bahn, das Schild sagt BUS. Wo: level3.html ·
@@ -243,6 +244,8 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 ## Erledigt (Nacht)
 
 *(Die 5-Uhr-Routine trägt hier ein: Datum · Titel · Commit-Hash)*
+
+- [x] ~~**P3 · Architektur 6.4 Probelauf: Level 4 in Dateien**~~ (erledigt 10.12., lokal) — level4.html ohne Inline-Skript, Code in level4/tune.js, daten.js, logik.js, zeichnen.js (nur verschoben). Neues tools/seitenquelle.js; pruefe, nachttest, flagcheck, version.py, launchcheck, paket/www, umbenennen, sw.js-Stempelpruefung und Tests kennen levelN/. Beweis: nachttest und Bots gleich, 12 Chromium-Bilder pixelgleich, echter Service-Worker-Test offline (51 Dateien im Cache, Level 4 startet ohne Fehler).
 
 - [x] ~~**P3 · Level 4: P-Taste pausiert in der Schlange nicht**~~ (erledigt 10.12., claude/gameplay, lokal) — pauseTaste merkt S.vorPause (wie level8): schlange <-> pause und kampf <-> pause, gemessen per update-Schleife und im Chromium; Esc-Menue in beiden Modi ok; Bot gewinnt.
 - [x] ~~**P3 · Level 4: Ton, Pixel und Handy der neuen Elemente ungeprueft**~~ (erledigt 10.12., claude/gameplay, lokal) — Pixel und Handy im Chromium (960x600, 812x375, 375x812) in schlange, Kappe-Karte, kampf und PHASE-Ansage: keine Ueberlappung mit Balken/Knoepfen; PHASE-Ansage lief ueber die Leuchtschilder der Fassade -> dunkles Band dahinter. Ton bleibt ungeprueft.
