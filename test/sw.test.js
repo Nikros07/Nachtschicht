@@ -178,6 +178,12 @@ const abgelehnt=async p=>{ try{ await p; return null; }catch(e){ return e; } };
     pruefe('Seite mit fremdem ?v=-Stempel (CDN liefert noch die alte): Installation scheitert', !!await abgelehnt(sw.installieren()));
   }
   {
+    /* Level-Dateien (level4/*.js, PLAN 6.4) tragen denselben ?v=-Stempel: ein altes Tag faellt ebenso auf */
+    const netz=neuesNetz(BUILD,'v1'), sw=ladeSW({ build:BUILD, netz });
+    netz.ersatz.set('level4.html',new Antwort('<script src="nacht/kern.js?v='+BUILD+'"></script><script src="level4/logik.js?v=202609010000"></script>',{headers:{'Content-Type':'text/html'}}));
+    pruefe('Seite mit altem ?v= an einer Level-Datei (level4/...): Installation scheitert', !!await abgelehnt(sw.installieren()));
+  }
+  {
     const netz=neuesNetz(BUILD), sw=ladeSW({ build:BUILD, netz });
     netz.ersatz.set('nacht/geraet.js',new Antwort('GERAET.build="202609010000";',{headers:{'Content-Type':'application/javascript'}}));
     pruefe('alte geraet.js (falsche Build-Nummer): Installation scheitert', !!await abgelehnt(sw.installieren()));
