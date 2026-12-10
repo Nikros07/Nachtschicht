@@ -8,7 +8,7 @@
   python tools/www.py --hilfe            diese Hilfe
 
 Was hineinkommt - dieselbe Dateiliste wie das ZIP fuer itch.io (tools/paket.py, dateiliste()):
-  alle *.html im Wurzelordner, nacht/*.js, nacht/stil.css, icons/*,
+  alle *.html im Wurzelordner, nacht/*.js, level<N>/*.js, nacht/stil.css, icons/*,
   manifest.webmanifest, sw.js, robots.txt
 Nicht hinein: docs/, tools/, test/, routinen/, .github/, .git, alle Markdown- und Python-Dateien.
 

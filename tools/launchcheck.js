@@ -130,10 +130,16 @@ function dateienIn(relDir,filter){
   const e=eintraege(relDir); if(!e) return [];
   return e.filter(x=>x.isFile()&&(!filter||filter(x.name))).map(x=>(relDir==='.'?'':relDir+'/')+x.name).sort();
 }
+/* Ordner level<Zahl>/ im Wurzelordner: ausgelagerte Level-Skripte (PLAN 6.4), werden wie nacht/ behandelt. */
+function levelOrdner(){
+  const e=eintraege('.'); if(!e) return [];
+  return e.filter(x=>x.isDirectory()&&/^level[0-9]+$/.test(x.name)).map(x=>x.name).sort();
+}
 /* Was wir ausliefern - dieselbe Regel wie tools/paket.py (dort mitaendern). */
 function auszuliefern(){
   let l=dateienIn('.',n=>n.endsWith('.html'));
   l=l.concat(dateienIn('nacht',n=>n.endsWith('.js')));
+  for(const o of levelOrdner()) l=l.concat(dateienIn(o,n=>n.endsWith('.js')));   // ausgelagerte Level (levelN/)
   if(pfadStatus('nacht/stil.css').s==='ok') l.push('nacht/stil.css');
   l=l.concat(dateienIn('icons'));
   for(const f of ['manifest.webmanifest','sw.js','robots.txt']) if(pfadStatus(f).s==='ok') l.push(f);
@@ -311,7 +317,7 @@ function ladeVerweis(wert,art,stelle,seite,query){
   else if(k.art==='draussen') fehler(stelle+': '+wert+' liegt ausserhalb des Projektordners');
   else if(k.art==='lokal'){
     ref(k.pfad,stelle); merkeGeladen(k.pfad,art,seite);
-    if(art==='script'&&/^nacht\//.test(k.pfad)){
+    if(art==='script'&&/^(?:nacht|level[0-9]+)\//.test(k.pfad)){
       const m=/^\?v=(.*)$/.exec(k.query);
       scriptVs.push({seite,datei:k.pfad,v:m?m[1]:null,stelle});
     }
@@ -418,6 +424,7 @@ function sammleSkripte(){
   const dateien=new Set();
   for(const [pfad,g] of geladenGesamt) if(g.art==='script'||g.art==='css') dateien.add(pfad);
   for(const f of dateienIn('nacht',n=>n.endsWith('.js')||n.endsWith('.css'))) dateien.add(f);
+  for(const o of levelOrdner()) for(const f of dateienIn(o,n=>n.endsWith('.js'))) dateien.add(f);
   if(pfadStatus('sw.js').s==='ok') dateien.add('sw.js');
   for(const f of dateien){
     const t=lies(f); if(t===null) continue;
@@ -765,16 +772,18 @@ function pruefeVersionen(){
 function pruefeSyntax(){
   kopf('Skripte');
   const vorher=harte; let n=0;
-  for(const f of dateienIn('nacht',x=>x.endsWith('.js'))){
+  const skriptDateien=dateienIn('nacht',x=>x.endsWith('.js'));
+  for(const o of levelOrdner()) skriptDateien.push(...dateienIn(o,x=>x.endsWith('.js')));   // jede Level-Datei muss fuer sich lesbar sein
+  for(const f of skriptDateien){
     const t=lies(f); n++;
     try{ new vm.Script(t,{filename:f}); }catch(e){ fehler(f+': Syntaxfehler - '+e.message); }
   }
-  /* nicht eingebundene Engine-Dateien: tote Last */
-  for(const f of dateienIn('nacht',x=>x.endsWith('.js'))){
+  /* nicht eingebundene Engine- und Level-Dateien: tote Last */
+  for(const f of skriptDateien){
     const g=geladenGesamt.get(f);
     if(!g) warn(f+': wird von keiner Seite geladen');
   }
-  if(harte===vorher) ok(n+' Dateien in nacht/ ohne Syntaxfehler');
+  if(harte===vorher) ok(n+' Dateien in nacht/ und level<N>/ ohne Syntaxfehler');
 }
 function pruefeGroessen(){
   kopf('Groessen');

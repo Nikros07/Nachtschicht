@@ -10,7 +10,8 @@
    findet das Skript, solange die Namen als Text in der setzeFlag-Zeile stehen. */
 const fs=require('fs');
 const dateien=['index.html','level2.html','level3.html','level4.html','level5.html',
-  'level6.html','level7.html','level8.html','karte.html','nacht/handy.js','nacht/epilog.js','nacht/erzaehl.js'];
+  'level6.html','level7.html','level8.html','karte.html','nacht/handy.js','nacht/epilog.js','nacht/erzaehl.js']
+  .concat(require('./seitenquelle.js').alleLevelDateien());   // levelN/*.js: ausgelagerte Level (PLAN 6.4)
 const setzt={}, liest={};
 const merke=(m,k,d,l)=>{ (m[k]=m[k]||[]).push(d+':'+l); };
 

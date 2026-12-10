@@ -47,7 +47,7 @@ function ersteZeilen(src,name,n){
 const zeilen=[];
 for(const seite of SEITEN){
   const h=fs.readFileSync(seite,'utf8');
-  const skript=(h.match(/<script>([\s\S]*?)<\/script>/)||['',''])[1];
+  const skript=require('../../../tools/seitenquelle.js').levelQuelle(h)||'';   // Inline-Skript + levelN/*.js
   const engine=[...h.matchAll(/<script src="nacht\/([^".?]+)\.js/g)].map(m=>m[1]);
   const modi=new Set([...skript.matchAll(/modus\s*=\s*'([a-z0-9_]+)'/g)].map(m=>m[1]));
   const passiv=['titel','intro','cutscene','ende','pause','fahrt','attract','schwarz'];

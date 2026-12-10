@@ -14,7 +14,7 @@ Weitere Schalter:
 
 Was ersetzt wird: jeder Name als GANZES Wort, in drei Schreibweisen - JONAS, Jonas, jonas -
 und mit angehaengtem Genitiv-s (FERDIS, Finns). Das steht in den Seiten (index.html, level*.html,
-karte.html, runner.html, ueber.html ...) und in nacht/*.js (z. B. nacht/handy.js). Es ersetzt
+karte.html, runner.html, ueber.html ...) und in nacht/*.js (z. B. nacht/handy.js) und level<N>/*.js. Es ersetzt
 NICHT innerhalb zusammengesetzter Namen: moritzDabei, jonasDabei, traumMoritz, JONAS_X bleiben
 (Flag- und Variablennamen duerfen nie wandern, sonst reisst eine Entscheidung ab). Es ersetzt
 auch nicht in Kommentaren, Adressen, Dateinamen und langen Daten-Zeichenketten. Nie angefasst:
@@ -464,8 +464,10 @@ class Lauf:
 # ---------------------------------------------------------------------------
 
 def projektdateien():
-    """Genau diese Dateien duerfen sich aendern: Seiten im Wurzelordner und nacht/*.js."""
+    """Genau diese Dateien duerfen sich aendern: Seiten im Wurzelordner, nacht/*.js und die
+    ausgelagerten Level-Dateien level<N>/*.js (PLAN 6.4)."""
     dateien = sorted(glob.glob(os.path.join(WURZEL, '*.html'))) + sorted(glob.glob(os.path.join(WURZEL, 'nacht', '*.js')))
+    dateien += sorted(glob.glob(os.path.join(WURZEL, 'level[0-9]*', '*.js')))
     return [rel(p) for p in dateien]
 
 

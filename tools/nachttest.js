@@ -25,6 +25,7 @@
    Harte Fehler (Exit 1): Ausnahme, NaN in der Position, toter Gespraechs-
    verweis, Zeichen ausserhalb der Schrift, Konter-Test von Level 2. */
 const fs=require('fs');
+const Q=require('./seitenquelle.js');   // Level-Quelltext: Inline-Skript + levelN/*.js
 const argv=process.argv.slice(2);
 const KURZ=argv.includes('--kurz');
 const filter=argv.filter(a=>!a.startsWith('--'));
@@ -257,11 +258,11 @@ function zufall(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0
 /* ---- Eine Seite laden --------------------------------------------------- */
 function lade(seite,abfrage){
   const h=fs.readFileSync(seite,'utf8');
-  const module=[...h.matchAll(/<script src="nacht\/([a-z]+)\.js/g)].map(m=>m[1])
+  const module=Q.module(h)
     .filter(n=>n!=='mobil');                       // reine Oberflaeche
-  const m=h.match(/<script>([\s\S]*?)<\/script>/);
-  if(!m) throw new Error('kein Level-Script');
-  const quelle=module.map(n=>fs.readFileSync('nacht/'+n+'.js','utf8')).join('\n')+'\n'+m[1];
+  const lq=Q.levelQuelle(h);                       // Inline-Skript und/oder levelN/*.js
+  if(lq===null) throw new Error('kein Level-Script');
+  const quelle=module.map(n=>fs.readFileSync('nacht/'+n+'.js','utf8')).join('\n')+'\n'+lq;
 
   const handler={keydown:[],keyup:[],andere:[]};
   const reg=(art,fn)=>{ (handler[art]||handler.andere).push(fn); };
@@ -306,7 +307,7 @@ function lade(seite,abfrage){
    in der Doku und diese Listen muessen zusammen gepflegt werden. */
 function vertrag(L,seite){
   const E=c=>L.api.ev(c);
-  const quelle=fs.readFileSync(seite,'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const quelle=Q.seitenQuelle(seite);
   const karte=seite==='karte.html';
   const fehler=[], hinweise=[];
   const fn=n=>{ try{ return E('typeof '+n)==='function'; }catch(e){ return false; } };
@@ -332,7 +333,7 @@ function vertrag(L,seite){
 
 /* ---- Gespraechsbaeume pruefen ---------------------------------------------- */
 function baeume(L,seite){
-  const h=fs.readFileSync(seite,'utf8'), m=h.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const m=Q.seitenQuelle(seite);
   const glyph=new Set(L.api.ev('Object.keys(GLYPH)'));
   const fehler=[]; let zahl=0, knoten=0;
   for(const n of new Set([...m.matchAll(/^const ([A-Z][A-Z_0-9]+)\s*=\s*\{/gm)].map(x=>x[1]))){

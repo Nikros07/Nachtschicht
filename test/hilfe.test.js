@@ -191,10 +191,11 @@ console.log('\n--- GLOBALE WRAPPER ---');
   pruefe('Wrapper hilfeTipp und hilfeSag vorhanden', typeof h.hilfeTipp==='function' && typeof h.hilfeSag==='function');
 }
 
-console.log('\n--- SEITEN-SCAN (Literal-Aufrufe in *.html) ---');
+console.log('\n--- SEITEN-SCAN (Literal-Aufrufe in *.html und levelN/*.js) ---');
 {
   const probleme=[];
-  const seiten=fs.readdirSync('.').filter(f=>f.endsWith('.html'));
+  const seiten=fs.readdirSync('.').filter(f=>f.endsWith('.html'))
+    .concat(require('../tools/seitenquelle.js').alleLevelDateien());   // auch levelN/*.js (ausgelagerte Level)
   const reTipp=/hilfeTipp\(\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'/g;
   const reSag=/hilfeSag\(\s*'([^']*)'\s*,\s*'([^']*)'/g;
   const zeichenOk=/^[A-Z0-9 .:\-!?\/+,<>*%()'"]*$/;

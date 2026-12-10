@@ -6,7 +6,7 @@
   python tools/paket.py --leise      nur Fehler und das Ergebnis, keine itch.io-Anleitung
 
 Was hineinkommt - nur, was das Spiel zum Laufen braucht:
-  alle *.html im Wurzelordner, nacht/*.js, nacht/stil.css, icons/*,
+  alle *.html im Wurzelordner, nacht/*.js, level<N>/*.js, nacht/stil.css, icons/*,
   manifest.webmanifest, sw.js, robots.txt
 index.html liegt im Wurzelordner der ZIP-Datei (itch.io verlangt das).
 Nicht hinein: docs/, tools/, test/, routinen/, .github/, .git, alle Markdown-Dateien
@@ -97,6 +97,7 @@ def dateiliste():
     seiten.sort(key=lambda f: (f != 'index.html', f))
     liste = list(seiten)
     liste += rel(glob.glob(os.path.join(WURZEL, 'nacht', '*.js')))
+    liste += rel(glob.glob(os.path.join(WURZEL, 'level[0-9]*', '*.js')))      # ausgelagerte Level (levelN/)
     liste += rel([os.path.join(WURZEL, 'nacht', 'stil.css')])
     liste += rel(glob.glob(os.path.join(WURZEL, 'icons', '*')))
     liste += rel([os.path.join(WURZEL, f) for f in ('manifest.webmanifest', 'sw.js', 'robots.txt')])

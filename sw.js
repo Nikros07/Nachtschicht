@@ -121,7 +121,7 @@ async function stimmig(url,r){
   const pfad=url.pathname;
   if(/\.html$/i.test(pfad)){
     const t=await r.clone().text();
-    const stempel=[...t.matchAll(/(?:src|href)="nacht\/[a-z]+\.(?:js|css)\?v=([0-9]+)"/g)];
+    const stempel=[...t.matchAll(/(?:src|href)="(?:nacht|level[0-9]+)\/[a-z0-9_-]+\.(?:js|css)\?v=([0-9]+)"/g)];
     return stempel.every(m=>m[1]===BUILD);
   }
   if(/\/nacht\/geraet\.js$/.test(pfad)){

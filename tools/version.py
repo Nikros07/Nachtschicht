@@ -10,7 +10,8 @@ Funktionen - beim Testen stuerzte update() mit "tempo2D is not defined" ab.
 Die Nummer im Pfad zwingt den Browser, die passende Fassung zu holen.
 
 Was gestempelt wird (eine Nummer fuer alles, Format JJJJMMTTHHMM):
-  - in allen *.html im Wurzelordner: die <script src="nacht/NAME.js?v=...">-Tags
+  - in allen *.html im Wurzelordner: die <script src="nacht/NAME.js?v=...">-Tags,
+    die <script src="levelN/NAME.js?v=...">-Tags (ausgelagerte Level, PLAN 6.4)
     und der Stil <link ... href="nacht/stil.css?v=...">
   - in sw.js: die Konstante BUILD (= Name des Offline-Speichers nachtschicht-<BUILD>),
     die Pruefsumme INHALT und die Liste PRECACHE zwischen den Markierungen
@@ -45,11 +46,11 @@ import glob, hashlib, io, os, re, sys, time
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(WURZEL)          # Pfade unten sind relativ zum Spielordner, egal von wo gestartet wird
 
-# Das Aeltere: <script src="nacht/NAME.js?v=ZAHL"></script>
-SKRIPT = re.compile(r'<script src="nacht/([a-z]+)\.js(\?v=[0-9]+)?"></script>')
+# Das Aeltere: <script src="nacht/NAME.js?v=ZAHL"></script>; ebenso die Level-Dateien levelN/NAME.js
+SKRIPT = re.compile(r'<script src="((?:nacht|level[0-9]+)/[a-z0-9_-]+)\.js(\?v=[0-9]+)?"></script>')
 # Neu: der Stil. Attributreihenfolge egal; nur die Zahl nach ?v= wird ersetzt.
 STIL = re.compile(r'(href="nacht/stil\.css)(\?v=[0-9]+)?(")')
-STEMPEL_IN_HTML = re.compile(r'(?:src|href)="nacht/[a-z]+\.(?:js|css)\?v=([0-9]+)"')
+STEMPEL_IN_HTML = re.compile(r'(?:src|href)="(?:nacht|level[0-9]+)/[a-z0-9_-]+\.(?:js|css)\?v=([0-9]+)"')
 BUILD_IN_JS = re.compile(r'(GERAET\.build=")([^"]*)(")')
 BUILD_IN_SW = re.compile(r"(const BUILD=')([^']*)(';)")
 INHALT_IN_SW = re.compile(r"(const INHALT=')([^']*)(';)")
@@ -78,7 +79,7 @@ def precache_liste():
     for f in glob.glob('*.html'):
         if f != '404.html':          # die Fehlerseite des Servers gehoert nicht in den Speicher
             d.add(f)
-    for f in glob.glob('nacht/*.js'):
+    for f in glob.glob('nacht/*.js') + glob.glob('level[0-9]*/*.js'):   # Engine + ausgelagerte Level (levelN/)
         d.add(f.replace('\\', '/'))
     for f in ['nacht/stil.css', 'manifest.webmanifest', 'ueber.html']:
         if os.path.isfile(f):
@@ -134,7 +135,7 @@ def stempeln():
     v = neue_nummer()
     for f in seiten():
         s = lies(f)
-        neu = SKRIPT.sub(lambda m: '<script src="nacht/%s.js?v=%s"></script>' % (m.group(1), v), s)
+        neu = SKRIPT.sub(lambda m: '<script src="%s.js?v=%s"></script>' % (m.group(1), v), s)
         neu = STIL.sub(lambda m: m.group(1) + '?v=' + v + m.group(3), neu)
         if neu != s:
             schreibe(f, neu)
