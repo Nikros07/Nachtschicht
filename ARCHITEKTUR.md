@@ -20,7 +20,7 @@ steht — und was man dabei wissen muss.
 |:--|:--|
 | `index.html` | Level 1 — Die Schule. Zeigt zuerst das **Startmenü** (`menue.js`); NEUE NACHT setzt den Speicherstand zurück. |
 | `level2.html` … `level8.html` | Bei Moritz, Der Nachtbus, Die Schlange, Club, Afterhour, Späti, Heimweg (Level 8 hat Finale, Abspann und Enden) |
-| `level4/` | **Level 4 liegt hier, nicht in `level4.html`** (Probelauf PLAN 6.4): `tune.js` (TUNE, P) → `daten.js` → `logik.js` → `zeichnen.js`, klassische `<script src>` in dieser Reihenfolge; `TUNE`-Block also in `level4/tune.js`. Werkzeuge lesen den Quelltext über `tools/seitenquelle.js` (`level<N>/*.js` wird gestempelt, vorgeladen, geprüft) |
+| `level1/`, `level4/`, `level5/`, `level8/` | **Das Skript dieser Level liegt hier, nicht in der Seite** (PLAN 6.4): je `tune.js` (TUNE, P) → `daten.js` → `logik.js` → `zeichnen.js` (endet mit `starteSchleife()`), klassische `<script src>` in dieser Reihenfolge; der `TUNE`-Block steht also in `levelN/tune.js` (Level 1: `level1/` für `index.html`). Level 2, 3, 6, 7 haben ihr Skript noch inline. Werkzeuge lesen den Quelltext über `tools/seitenquelle.js` (`level<N>/*.js` wird gestempelt, vorgeladen, geprüft) |
 | `karte.html` | Die Stadtkarte zwischen den Leveln, `?nach=N` (setzt dabei das Kapitel) |
 | `runner.html` | Bonus-Level, nicht Teil der Nacht |
 | `ueber.html` | Über das Spiel: Steuerung, Hinweise (Alkohol, Flackern), Datenschutz, Impressum, Credits, „Spielstand löschen“ |
@@ -84,7 +84,7 @@ Seiten ein; sie darf nur benutzen, was vor ihr geladen wird. Danach den Namen in
 
 | Ich will … | Datei · Stelle |
 |:--|:--|
-| eine Zahl im Spielgefühl drehen (Tempo, Zeit, Schaden, Rang-Grenzen) | `TUNE`-Block oben im Level (`grep -n "const TUNE" levelN.html`) |
+| eine Zahl im Spielgefühl drehen (Tempo, Zeit, Schaden, Rang-Grenzen) | `TUNE`-Block: Level 1, 4, 5, 8 in `levelN/tune.js`, sonst oben in `levelN.html` (`grep -rn "const TUNE" level*`) |
 | die Rang-Schwellen S/A/B ändern (für alle) | `nacht/wertung.js` |
 | ein Gespräch ändern | Baum im Level (`grep -n "_BAUM\|wahl:" levelN.html`), Regeln `wenn`/`tu` in `nacht/nacht.js` |
 | eine Proben-Antwort (RUF/MUT) | `probe:{…}` im Baum; Anzeige `nacht/dialog.js` |
