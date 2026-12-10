@@ -620,3 +620,41 @@ Schweben im Browser pruefen** und **Level 6: Handy-Sprungknopf testen** (beide o
 Browser/Emulation nicht prüfbar), dann **Level 4: Tempo-Basis und Rang-Grenzen
 kalibrieren** (braucht einen Bot-Lauf wie beim Level-8-Wettlauf) und **Level 4:
 Zeitlupe-Wirkung pruefen** (reine Messung, kleinster Kandidat für die nächste Nacht).
+
+---
+
+## 2026-12-10 — Nacht — abgebrochen: Merge-Konflikt
+
+Start-Commit (`claude/nacht`): `1ef2793`
+
+Schritt 0 (`git fetch origin`, `git checkout -B claude/nacht origin/claude/nacht`,
+`git merge origin/main`) ist fehlgeschlagen: `git merge origin/main` meldet sofort
+`fatal: refusing to merge unrelated histories` — kein Merge-Versuch wurde begonnen,
+kein Arbeitsverzeichnis geändert, `git status` blieb sauber, nichts wurde abgebrochen,
+weil nichts angefangen hatte.
+
+**Befund (gemessen mit `git merge-base`, `git log --reverse`, `git diff --stat`):**
+`origin/main` und `origin/claude/nacht` haben **keinen gemeinsamen Vorfahren** —
+`git merge-base origin/claude/nacht origin/main` liefert nichts. Der älteste Commit von
+`origin/main` ist `4d6ba4f` („Stempel nach Karte- und Speicher-Fixes"); der älteste
+Commit von `origin/claude/nacht` ist weiterhin `9061a7c` („Initial commit"). `main`
+wurde also irgendwann auf einen neueren Ausgangspunkt umgesetzt (Rewrite/Squash), ohne
+dass `claude/nacht` je nachgezogen ist — die beiden Branches sind seitdem zwei getrennte
+Historien. `git diff --stat origin/main origin/claude/nacht` zeigt entsprechend riesige,
+flächendeckende Unterschiede (112 Dateien, 1249 Einfügungen/5553 Löschungen), auch in
+Werkzeugen wie `tools/nachttest.js`, `tools/pruefe.js`, `tools/pruefliste.js` — kein
+normaler Inhaltskonflikt, sondern eine strukturelle Trennung der Projekt-Historie.
+
+Da das kein regulärer Merge-Konflikt im Spielcode ist, sondern Git den Merge grundsätzlich
+verweigert, und ein erzwungener Merge (`--allow-unrelated-histories`) über ~112 Dateien mit
+grundverschiedenem Stand hinweg nicht die „kleinste Änderung" wäre und ohne Rückfrage zu
+riskant ist, wurde **nicht** versucht, die Historien zusammenzuführen. Dieser Lauf endet
+hier, wie von `routinen/nacht.md` für einen Merge-Konflikt vorgesehen — ohne Testen, ohne
+Bauen. Nichts an `routinen/`, `NACHT-TODO.md` (Abschnitt „Entscheidung nötig" eingeschlossen)
+oder Spielcode wurde verändert.
+
+**Was als Nächstes oben steht:** Ein Mensch muss entscheiden, wie `claude/nacht` wieder an
+`main` angebunden wird (z. B. `claude/nacht` neu von `main` abzweigen und die eigenen,
+noch unveröffentlichten Commits von `claude/nacht` — zuletzt u. a. `1ef2793 Ruf zaehlt: …`,
+`1e8fcd7 Tutorials und Entschaerfung: …` — von Hand dorthin übertragen). Bis das geklärt
+ist, kann die Nachtroutine auf `claude/nacht` nicht automatisch mit `main` zusammenführen.
