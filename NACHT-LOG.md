@@ -696,3 +696,22 @@ angesehen und, wo nötig, nachgebessert.
 - **Raumschild:** zeigt jetzt den vollen Namen.
 - **Tests:** Prüfliste grün, Bot gewinnt Level 1.
 - **Ungeprüft:** Ton, echtes Gerät.
+
+## 09./10.12.2026 – Offenes ohne Eve (lokal, nicht gepusht)
+
+Auftrag von Eve: alles Offene erledigen, was ohne sie geht. Nur lokal, kein Push. Bericht: `NACHT-BERICHT-2026-12-09.md`.
+
+- **Level-Fixes:**
+  - Level 4: Pause in der Schlange, Ansage-Band.
+  - Level 5: dichtere Ecken.
+  - Level 6: Uhr.
+  - Level 7: PFANDWURF.
+  - Level 8: Popups und Farben.
+- **Handy-Layout** im Chromium bestätigt.
+- **Werkzeuge:**
+  - `version.py --konflikte`.
+  - Level 4 in Dateien aufgeteilt; neues `tools/seitenquelle.js`.
+  - Routine auf die neue Prüfliste umgestellt.
+  - Erledigt-Archiv angelegt.
+- **Tests:** Prüfliste grün. Pixelvergleich für das Aufteilen bestanden. Service Worker offline geprüft.
+- **Unterbrechung:** einmal 429 am 09.12.; danach fortgesetzt.
