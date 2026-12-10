@@ -31,8 +31,8 @@
    eigenen Speicher (nicht in die anderer Projekte derselben github.io-Adresse).
    ========================================================================== */
 
-const BUILD='202612101905';      // wird von tools/version.py gestempelt
-const INHALT='b52eb7d6fe6bfd61';          // Pruefsumme der Dateien (python tools/version.py --pruefen)
+const BUILD='202612101910';      // wird von tools/version.py gestempelt
+const INHALT='2ef37879e09226fa';          // Pruefsumme der Dateien (python tools/version.py --pruefen)
 const CACHE_PRAEFIX='nachtschicht-';
 const CACHE=CACHE_PRAEFIX+BUILD;
 const KERN='index.html';  // ohne diese Datei wird nichts installiert
@@ -49,6 +49,10 @@ const PRECACHE=[
   'icons/og.png',
   'index.html',
   'karte.html',
+  'level1/daten.js',
+  'level1/logik.js',
+  'level1/tune.js',
+  'level1/zeichnen.js',
   'level2.html',
   'level3.html',
   'level4.html',
