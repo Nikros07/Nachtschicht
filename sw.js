@@ -31,8 +31,8 @@
    eigenen Speicher (nicht in die anderer Projekte derselben github.io-Adresse).
    ========================================================================== */
 
-const BUILD='202612101912';      // wird von tools/version.py gestempelt
-const INHALT='17d3577af78c1446';          // Pruefsumme der Dateien (python tools/version.py --pruefen)
+const BUILD='202612101917';      // wird von tools/version.py gestempelt
+const INHALT='b588efdc64e229ea';          // Pruefsumme der Dateien (python tools/version.py --pruefen)
 const CACHE_PRAEFIX='nachtschicht-';
 const CACHE=CACHE_PRAEFIX+BUILD;
 const KERN='index.html';  // ohne diese Datei wird nichts installiert
@@ -54,7 +54,15 @@ const PRECACHE=[
   'level1/tune.js',
   'level1/zeichnen.js',
   'level2.html',
+  'level2/daten.js',
+  'level2/logik.js',
+  'level2/tune.js',
+  'level2/zeichnen.js',
   'level3.html',
+  'level3/daten.js',
+  'level3/logik.js',
+  'level3/tune.js',
+  'level3/zeichnen.js',
   'level4.html',
   'level4/daten.js',
   'level4/logik.js',
@@ -66,7 +74,15 @@ const PRECACHE=[
   'level5/tune.js',
   'level5/zeichnen.js',
   'level6.html',
+  'level6/daten.js',
+  'level6/logik.js',
+  'level6/tune.js',
+  'level6/zeichnen.js',
   'level7.html',
+  'level7/daten.js',
+  'level7/logik.js',
+  'level7/tune.js',
+  'level7/zeichnen.js',
   'level8.html',
   'level8/daten.js',
   'level8/logik.js',

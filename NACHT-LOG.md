@@ -715,3 +715,11 @@ Auftrag von Eve: alles Offene erledigen, was ohne sie geht. Nur lokal, kein Push
   - Erledigt-Archiv angelegt.
 - **Tests:** Prüfliste grün. Pixelvergleich für das Aufteilen bestanden. Service Worker offline geprüft.
 - **Unterbrechung:** einmal 429 am 09.12.; danach fortgesetzt.
+
+### 10.12.2026, Nachtrag – alle Level in Dateien
+
+- **Level 1-8 aufgeteilt:** Jedes Level liegt jetzt in `levelN/` (tune, daten, logik, zeichnen); die Seiten enthalten nur noch Gehäuse und Tags.
+- **Beweis je Level:** nachttest zeilengleich, Bot-Zahlen gleich, Chromium-Bilder pixelgleich.
+- **Service-Worker-Test (echt, offline):** 79 Dateien im Cache, alle 10 Seiten starten ohne Fehler.
+- **Prüfliste:** grün.
+- **Nicht gepusht.**

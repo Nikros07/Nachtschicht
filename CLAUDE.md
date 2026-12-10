@@ -20,7 +20,7 @@ Nachtroutine selbst, die ihre Liste eigenständig pflegt.
 - Keine ES-Module, kein Build — klassische `<script src>`-Tags (file:// muss gehen).
 - Der Bitmap-Font kann nur `A-Z 0-9 . : - ! ? / + , < > * % ( ) ' "`. **Keine
   Umlaute auf dem Canvas** (ae/oe/ue/ss). Im HTML-Bedienfeld gehen Umlaute.
-- Jede Stellschraube steht im `TUNE`-Block des Levels, nicht in der Logik.
+- Jede Stellschraube steht im `TUNE`-Block des Levels (`levelN/tune.js`), nicht in der Logik. Das Skript eines Levels liegt in `levelN/` (tune, daten, logik, zeichnen), die Seite `levelN.html` lädt es nur.
 - `S.t` ist in den Leveln die Spielzeit, `e.t` in der Engine die Tiefe —
   `bewegeTiefe(S,…)` überschreibt die Uhr.
 - Nach **jeder** Änderung an Seiten (`*.html`) **und** in `nacht/` (auch `stil.css`) oder an den Symbolen:

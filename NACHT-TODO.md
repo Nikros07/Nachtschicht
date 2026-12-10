@@ -177,7 +177,6 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 
 
 
-- [ ] **P3 · Architektur-Plan 6.4: weitere grosse Level aufteilen** — Level 4 liegt seit 10.12. in level4/ (tune, daten, logik, zeichnen; Werkzeuge kennen levelN/ ueber tools/seitenquelle.js). Naechste Kandidaten nach Groesse: index.html, level5.html, level8.html. Wo: Seite + levelN/ · Fertig wenn: je Level nachttest-Ausgabe und Bot-Zahlen gleich, Chromium-Bilder pixelgleich (Muster: Probelauf Level 4), pruefliste gruen.
 - [ ] **P3 · Architektur-Plan 6.5: globale Namen der Engine buendeln** — je Engine-Datei ein Objekt (wie PAUSE, WERTUNG, SAFT). Wo: nacht/*.js · Fertig wenn: siehe docs/architektur/PLAN.md 6.5.
 
 
@@ -244,6 +243,8 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 ## Erledigt (Nacht)
 
 *(Die 5-Uhr-Routine trägt hier ein: Datum · Titel · Commit-Hash)*
+
+- [x] ~~**P3 · Architektur 6.4: alle Level in Dateien**~~ (erledigt 10.12., lokal) — Level 1-8 liegen in level1/ … level8/ (tune, daten, logik, zeichnen), die Seiten enthalten kein Inline-Skript mehr (karte/runner bleiben inline). Je Level: nachttest zeilengleich, Bots gleich, Messskripte gleich, 14-58 Chromium-Bilder pixelgleich. Echter Service-Worker-Test: 79 Dateien im Cache, alle 10 Seiten starten offline ohne Fehler. CLAUDE.md/ARCHITEKTUR.md angepasst.
 
 - [x] ~~**P3 · Architektur 6.4 Probelauf: Level 4 in Dateien**~~ (erledigt 10.12., lokal) — level4.html ohne Inline-Skript, Code in level4/tune.js, daten.js, logik.js, zeichnen.js (nur verschoben). Neues tools/seitenquelle.js; pruefe, nachttest, flagcheck, version.py, launchcheck, paket/www, umbenennen, sw.js-Stempelpruefung und Tests kennen levelN/. Beweis: nachttest und Bots gleich, 12 Chromium-Bilder pixelgleich, echter Service-Worker-Test offline (51 Dateien im Cache, Level 4 startet ohne Fehler).
 
