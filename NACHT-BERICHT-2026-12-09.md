@@ -16,7 +16,7 @@
    - `node tools/pruefliste.js` ist grün (25 Prüfungen, alle Bots gewinnen).
    - Das Aufteilen ist je Level pixelgleich im Chromium belegt.
    - Echter Service-Worker-Test offline: 79 Dateien im Cache, alle 10 Seiten starten fehlerfrei.
-4. **Stand:** 26 Commits **nur lokal** auf `claude/gameplay`, **nicht gepusht** (Vorgabe). `main` ist unverändert.
+4. **Stand:** 27 Commits **nur lokal** auf `claude/gameplay`, **nicht gepusht** (Vorgabe). `main` ist unverändert.
 5. **Offen (ohne Eve machbar):** Plan 6.5 (globale Namen der Engine bündeln). Das ist ein größerer Umbau, bewusst nicht begonnen.
 6. **Braucht Eve:**
    - Push bzw. Merge nach `main`.
