@@ -112,6 +112,7 @@ const TUNE = {
   /* (5) REDEN UND SUCHEN */
   reichweite:      15,     // wie nah du an Leuten und Sachen sein musst
   suchDauer:        0.6,
+  gruppeEchoNach:   3.2,   // s nach der Mitnehmen-Wahl bis zum Echo GRUPPE (erst wenn der Hinweis unten weg ist)
 
   /* (6) DER KRACHER AM ENDE */
   gegnerTreffer:    3,     // so oft musst du kontern
@@ -409,6 +410,8 @@ const PLAUSCH_ZEILEN=[
   {id:'l2t1', wer:'MORITZ',   text:'DU, ICH MUSS DIR WAS...', ausloeser:'tuer', prio:2, wenn:{nichtFlag:'gruppeKlein'}},
   {id:'l2t2', wer:'',         text:'*ES KLINGELT*', ausloeser:'tuer', prio:1},
   {id:'l2f',  wer:'MORITZ',   text:'DIE KARTONS WAREN NUR ZEUG. JA.', ausloeser:'kartonNach'},
+  /* Echo auf die Mitnehmen-Wahl (auftrag-level2.md, Optional 3), nur wenn alle mitkommen. */
+  {id:'l2g',  wer:'GRUPPE',   text:'VIER MANN. DAS WIRD LAUT.', ausloeser:'gruppe', wenn:{flag:'gruppeGross'}},
 ];
 
 /* Kartons in Moritz' Zimmer. Einmalig; die Wirkung steckt in 'tu'. */
@@ -480,7 +483,7 @@ function neuesSpiel(){
     szene:0, szeneT:0, skipT:0,
     gegner:null, gewonnen:false, faenger:'',
     mitnehmenOffen:false, anlauf:false, kampfWartet:false,
-    kartons:false, kartonT:0,
+    kartons:false, kartonT:0, gruppeEchoT:0,
     /* neu in diesem Level */
     striche:{},            // Durchstreich-Zeit je erledigter Aufgabe (s seit Erledigung)
     fehl:0,                // Fehlgriffe beim Suchen (Rang)
@@ -605,6 +608,7 @@ function starteLevel(){ S.modus='spiel'; wohnungZuruecksetzen();
 function mitnehmenStarten(){
   S.mitnehmenOffen=false;
   starteGespraech(MITNEHMEN,'start',()=>{
+    S.gruppeEchoT=TUNE.gruppeEchoNach;
     zeigeHinweis('KRIEG DIE JUNGS AUS DER WOHNUNG',3);
     hilfeTipp('liste','DEINE AUFGABEN STEHEN OBEN LINKS','DEINE AUFGABEN STEHEN OBEN LINKS'); HILFE.ziel('JACKE, AUSWEIS, JUNGS - DANN RAUS');
     /* Im Flur klimpert der Schluessel aus Level 1. */
@@ -723,6 +727,8 @@ function update(dt){
 
   /* Moritz' zweite Zeile zu den Kartons, 15 s nach dem Fund. */
   if(S.kartonT>0){ S.kartonT-=dt; if(S.kartonT<=0) PLAUSCH.ausloeser('kartonNach'); }
+  /* Echo auf die Mitnehmen-Wahl; der Plausch-Balken laege sonst auf dem Hinweis (H-20). */
+  if(S.gruppeEchoT>0){ S.gruppeEchoT-=dt; if(S.gruppeEchoT<=0) PLAUSCH.ausloeser('gruppe'); }
   /* Anlauf 1: kurz vor der Tuer, wenn alle bereit sind. */
   if(!S.anlauf&&alleFertig()&&S.x<100){ S.anlauf=true; PLAUSCH.jetzt=null; PLAUSCH.warte=[]; PLAUSCH.ausloeser('tuer'); }
   if(S.kampfWartet&&!anlaufOffen()){ S.kampfWartet=false; starteKampf(); return; }
