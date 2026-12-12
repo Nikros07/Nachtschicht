@@ -475,6 +475,7 @@ function druckSprung(){
 }
 function druckAktion(){
   if(erzaehlTaste()) return;
+  if(S.modus==='pause') return;   /* auch das Gespraech steht in der Pause still */
   if(typeof gespraechAktiv==='function'&&gespraechAktiv()){ ensureAudio(); gespraechBestaetigen(); return; }
   ensureAudio();
   if(S.modus==='titel'){ starte(); return; }

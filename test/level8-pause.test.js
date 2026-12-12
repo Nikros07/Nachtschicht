@@ -1,5 +1,6 @@
 /* Prueft die Pause in Level 8 (level8.html): P und Leertaste fuehren zurueck in genau den
-   Modus, aus dem pausiert wurde (Wettlauf, Kampf, Gespraech). Ohne Browser.
+   Modus, aus dem pausiert wurde (Wettlauf, Kampf, Gespraech), und E blaettert in der Pause
+   kein Gespraech weiter. Ohne Browser.
    Aus dem Projektordner starten:  node test/level8-pause.test.js */
 const path=require('path');
 const N=require(path.resolve('tools/nachttest.js'));
@@ -32,12 +33,14 @@ pruefe('P im Wettlauf pausiert', ev('S.modus')==='pause', ev('S.modus'));
 tipp('Space');
 pruefe('Leertaste in der Pause: zurueck in den Wettlauf', ev('S.modus')==='spiel', ev('S.modus'));
 
-/* Gespraech vor dem Kampf: Leertaste fuehrt zurueck ins Gespraech */
+/* Gespraech vor dem Kampf: E blaettert in der Pause nicht, Leertaste fuehrt zurueck ins Gespraech */
 ev('starteKonfrontation()'); takte(2);
 pruefe('Gespraech laeuft', ev('gespraechAktiv()')===true&&ev('S.modus')==='reden', ev('S.modus'));
 const g0=gespr();
 tipp('KeyP');
 pruefe('P im Gespraech pausiert', ev('S.modus')==='pause', ev('S.modus'));
+tipp('KeyE');
+pruefe('E in der Pause blaettert nicht', gespr()===g0&&ev('S.modus')==='pause', ev('S.modus'));
 tipp('Space');
 pruefe('Leertaste in der Pause: zurueck ins Gespraech', ev('S.modus')==='reden', ev('S.modus'));
 tipp('KeyE');
