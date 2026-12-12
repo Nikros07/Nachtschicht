@@ -558,7 +558,9 @@ function listeTakt(dt){
   LISTE.forEach((a,i)=>{
     if(!a.fertig()||S.striche[a.id]!==undefined) return;
     S.striche[a.id]=0;
-    if(typeof SAFT!=='undefined') SAFT.erfolg(14+Math.round(textW(a.text)/2),24+i*7,'ERLEDIGT');
+    /* Popup rechts neben der Listenunterlage (endet x 79), nicht auf der eigenen Zeile:
+       dort verdeckte es 0,9 s lang die Punkte darunter und daneben. */
+    if(typeof SAFT!=='undefined') SAFT.erfolg(84+Math.ceil(textW('ERLEDIGT')/2),24+i*7,'ERLEDIGT');
   });
   for(const k in S.striche) S.striche[k]+=dt;
 }
@@ -741,6 +743,8 @@ const INTRO=[
 ];
 function starte(){ neuesSpiel(); kapitelZeigen(7); S.modus='intro'; S.szene=0; S.szeneT=0; piep(330,.1,'sine',.04); }
 function starteLevel(){ S.modus='spiel'; spaetiZuruecksetzen();
+  /* Was schon beim Start erledigt ist (BANK-RUNDE ohne Crew), steht gleich durchgestrichen da - ohne Popup. */
+  for(const a of LISTE) if(a.fertig()) S.striche[a.id]=TUNE.durchstrichSek;
   zeigeHinweis('WASSER UND WAS ZU ESSEN. GELD: '+wert('geld')+' EURO',5);
   HILFE.ziel('WASSER UND SNACK KAUFEN - AN DER KASSE');
   if(wert('geld')<TUNE.preisWasser+TUNE.preisSnack){ hilfeTipp('pleite','ZU WENIG GELD: PFAND SAMMELN ODER WERFEN','ZU WENIG GELD: PFAND SAMMELN ODER WERFEN'); hilfeTipp('heinz','HEINZ SAMMELT AUCH PFAND - SEI SCHNELLER','HEINZ SAMMELT AUCH PFAND - SEI SCHNELLER'); }
@@ -767,7 +771,7 @@ function update(dt){
   S.blitz=Math.max(0,S.blitz-dt*2.2);
   if(S.hinweisT>0) S.hinweisT-=dt;
   if(S.meldungT>0) S.meldungT-=dt;
-  listeTakt(dt);
+  if(S.modus!=='titel'&&S.modus!=='intro') listeTakt(dt);   // vor dem Start keine ERLEDIGT-Popups
   if(S.modus==='pause'||S.modus==='titel') return;
   if(S.modus==='intro'){ intro(dt); return; }
   if(S.karte){ karteTakt(dt); return; }
