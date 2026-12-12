@@ -113,6 +113,7 @@ const TUNE = {
   reichweite:      15,     // wie nah du an Leuten und Sachen sein musst
   suchDauer:        0.6,
   gruppeEchoNach:   3.2,   // s nach der Mitnehmen-Wahl bis zum Echo GRUPPE (erst wenn der Hinweis unten weg ist)
+  kartonEchoNach:  15,     // s nach dem Kartons-Fund bis zu Moritz' zweiter Zeile (NUR ZEUG. JA.)
 
   /* (6) DER KRACHER AM ENDE */
   gegnerTreffer:    3,     // so oft musst du kontern
@@ -725,7 +726,7 @@ function update(dt){
     kamera(dt); return;
   }
 
-  /* Moritz' zweite Zeile zu den Kartons, 15 s nach dem Fund. */
+  /* Moritz' zweite Zeile zu den Kartons, TUNE.kartonEchoNach nach dem Fund. */
   if(S.kartonT>0){ S.kartonT-=dt; if(S.kartonT<=0) PLAUSCH.ausloeser('kartonNach'); }
   /* Echo auf die Mitnehmen-Wahl; der Plausch-Balken laege sonst auf dem Hinweis (H-20). */
   if(S.gruppeEchoT>0){ S.gruppeEchoT-=dt; if(S.gruppeEchoT<=0) PLAUSCH.ausloeser('gruppe'); }
@@ -830,7 +831,7 @@ function benutze(d){
     S.vx=0; SFX.reden();
     starteGespraech(KARTONS,'start',()=>{
       S.kartons=true;
-      if(flag('moritzKartonGesehen')) S.kartonT=15;
+      if(flag('moritzKartonGesehen')) S.kartonT=TUNE.kartonEchoNach;
     });
     return;
   }
