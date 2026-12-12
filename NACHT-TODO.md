@@ -30,6 +30,8 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 
 ### P1
 
+- [ ] **P2 · Handy hochkant, Groesse GROSS: Stick ueberlappt den Sprung-Knopf** — in Ruhestellung 68-71 px Ueberdeckung bei 360x640, 375x667, 390x844 (MITTEL ohne Ueberlappung); gemessen 12.12. mit test/mobil.test.js-Rechnung. Layoutfrage (Stick kleiner oder Sprung hoeher?), darum nicht blind gebaut. Wo: nacht/mobil.js (rechneAnordnung) · Fertig wenn: eine Pruefung „Stick ueberlappt keinen Knopf“ in test/mobil.test.js ist fuer alle Hochkant-Faelle gruen und ein Screenshot bei 390x844 GROSS zeigt keine Ueberdeckung.
+
 *Regel für alles Folgende: ein Punkt = höchstens ~15 Minuten, ein Bereich, eine Messzahl. Ist er größer, vorher teilen.*
 
 ### P2
@@ -131,7 +133,7 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 - [ ] **P3 · Handy: LEICHTER/SCHWERER blitzen im ersten Bild** — vor dem ersten Takt sind beide kurz über dem Hinweistext zu sehen, danach ausgeblendet.
   Wo: nacht/mobil.js (Titelbild-Knöpfe) · Fertig wenn: im ersten Bild nach dem Laden (667x375) sind sie nicht sichtbar.
   **Stand 03.11.:** VORBEREITET: #mb-x1/#mb-x2 starten mit visibility:hidden, erst nach platziere() sichtbar. Erstes Bild am Telefon ungeprueft.
-- [ ] **P3 · Optionale Story-Punkte der Aufträge nicht gebaut** — Karte: Pizza-Umweg, Brunnen, Musiker (`docs/launch/auftrag-karte.md`); Level 2: Trikot-Meldung und Karte GRUPPE (`auftrag-level2.md`); Level 5: Mia-Noten (`auftrag-level5.md`).
+- [ ] **P3 · Optionale Story-Punkte der Aufträge nicht gebaut** — Karte: Pizza-Umweg, Brunnen, Musiker (`docs/launch/auftrag-karte.md`); ~~Level 2: Karte GRUPPE~~ (12.12., `e91cd1b`, als Plauschzeile 3,2 s nach der Wahl); Level 2: Trikot-Meldung und Level 5: Mia-Noten brauchen eine Story-Antwort (siehe NACHT-BERICHT.md vom 12.12., Abschnitt Entscheidungen) - die Routine baut sie erst, wenn Eve geantwortet hat. Karte wartet auf „Umweg 5, 6 und 7 ohne Gegenueber“.
   Wo: karte.html, level2.html, level5.html · Fertig wenn: je Punkt umgesetzt oder im Auftrag als verworfen vermerkt; `node tools/nachttest.js` grün.
 
 - [ ] **P2 · Level 1, 6 und 7: toter Tiefen-Code** — drei Level haben
@@ -196,14 +198,8 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 
 ### P3
 
-- [ ] **P3 · Level 5: Raucherecke, Klos, Hinterausgang duenner als der Rest** — 23-27 % leere Zeilen gegen 9-14 % auf Tanzflaeche und Bar. Wo: level5.html (TUNE.ort, zeichneOrt5/ortEbene5) · Fertig wenn: `node docs/gameplay/messung/n3-level5-ort.js` zeigt jeden Bereich unter 20 %, Screenshot lesbar.
 
-- [ ] **P3 · Level 4: P-Taste pausiert in der Schlange nicht** — pauseTaste in level4.html kennt nur kampf<->pause; im Modus schlange tut P nichts (Chromium 18.11.; Esc-Menue aus pause.js nicht geprueft). Wo: level4.html (pauseTaste) · Fertig wenn: P im Modus schlange pausiert und setzt zurueck auf schlange (Messung per update-Schleife), Bots gewinnen weiter.
 
-- [ ] **P3 · Level 6: Erinnerungsliste ueberdeckt links die Wanduhr** — gesehen im headless Chromium (Szene Afterhour). Wo: level6.html (hud, Wanduhr-Deko) · Fertig wenn: Screenshot zeigt Uhr und Liste getrennt.
-- [ ] **P3 · Level 7: Label PFANDWURF liegt hinter der Figur; Raumname-Geist unter der Einkaufsliste** — Wo: level7.html (Pfandwurf-Beschriftung, Raumname) · Fertig wenn: Screenshot zeigt beides frei.
-- [ ] **P3 · Level 8: Popups waehrend RUNDE-Ansage pruefen** — in Level 4 behoben (TUNE.popupBeiAnsage); Level 8 setzt bei Handlanger-Treffern/Rundenwechsel ebenfalls SAFT-Popups. Wo: level8.html · Fertig wenn: Screenshot beim Rundenwechsel ohne Popup im Ansagesatz.
-- [ ] **P3 · Kulissen: Farben teils als Literale** — Level 8 (malStrasse8 u. a.) nutzt einzelne Farbliterale statt P; ARENEN.himmel/boden/kante sind seitdem ungenutzt. Wo: level8.html · Fertig wenn: Farben in P, ungenutzte Felder entfernt, n3-level8-kulisse.js gleiche Zahlen.
 
 - [ ] **P3 · Pruefwerkzeuge: Rest aus dem Architektur-Plan** — 6.4 grosse Seiten aufteilen (erst Level 4), 6.5 globale Namen buendeln, 6.6 Stempel-Merge-Ablauf, 6.7 Doku verschlanken (alte Erledigt-Eintraege nach docs/archiv/). Wo: docs/architektur/PLAN.md · Fertig wenn: je Schritt wie dort beschrieben.
 - [ ] **P3 · routinen/nacht.md nennt die alte Pruefliste** — dort stehen Einzelbefehle mit alten Zahlen ("22 bestanden"). Die Routine darf routinen/ nicht aendern; Nick/Eve von Hand: auf `node tools/pruefliste.js` umstellen. Wo: routinen/nacht.md (:35-38, :88) · Fertig wenn: Routine ruft pruefliste.js.
@@ -272,6 +268,21 @@ Morgens: `NACHT-LOG.md` lesen (was passiert ist), den Branch ansehen
 ## Erledigt (Nacht)
 
 *(Die 5-Uhr-Routine trägt hier ein: Datum · Titel · Commit-Hash)*
+
+- [x] ~~**Nacht 12.12.2026**~~ (claude/nacht, Stempel BUILD 202612120412) —
+  P3 Level 4: P pausiert auch in der Schlange · `e575de6` · Kappe-Karte lief in 2 s Pause 1,217 s weiter -> 0 s; test/level4-pause.test.js (11).
+  P3 Level 8: Popups waehrend RUNDE-Ansage · bereits erfuellt · gemessen 0 Popups in 182 Ansage-Bildern (Kampf ruft keine Popup-SAFTs).
+  P3 Kulissen Level 8: Farben in P · `644fc6a` · ~70 Literale in P, ARENEN.himmel/boden/kante, P.fensterG, P.sandBoden entfernt; n3-level8-kulisse 44/34/36 % vorher = nachher, Bild-sha1 gleich.
+  Neu: Level 8 Leertaste in der Pause -> zurueck in den Modus davor · `cd775b8` · vorher landete man im Wettlauf; ohne Rolle beim Fortsetzen.
+  Neu: Level 8 E blaettert in der Pause kein Gespraech · `6b8019a` · test/level8-pause.test.js (12).
+  P3 Level 6: Erinnerungsliste ueber der Wanduhr · `74b665e` · 3 Zeilen Ueberdeckung -> 2 Zeilen Abstand (Screenshot).
+  P3 Level 7: PFANDWURF-Schild ueber Kopfhoehe · `71cb383` · Raumname-Geist war schon seit `9ac1a57` weg.
+  Neu: Level 7 ERLEDIGT-Popup rechts der Liste, kein Popup beim Start ohne Crew · `08e8ae7` · Start 2 -> 0 Popups.
+  P3 Level 5: hintere Bereiche dichter (Bodenmuster) · `13c97b9` · Raucherecke 27,2 -> 7,8 %, Klos 24,4 -> 7,8 %, Hinterausgang 23,9 -> 6,7 %.
+  Neu: ladeStand() prueft den Speicherstand · `7eed94c` · kaputte Typen liessen das Spiel abstuerzen/Mut auf 100 springen; test/nacht.test.js (52).
+  Neu: Linkshaender-Stick rechnet mit dem rechten Sicherheitsrand · `5332e01` · 667x375 Rand 47: 4 px im Rand -> frei; test/mobil.test.js (27).
+  Neu: Tests komfort (36) und welt (78) · `9b94a99`, `868729e`. n3-mobil-layout.js laeuft ohne alten Commit · `187201f`.
+  P3 Story: Level 2 GRUPPE-Zeile · `e91cd1b`. Level 2 S.kartonT -> TUNE.kartonEchoNach · `1aeacb2` · 14,98 s vorher = nachher.
 
 - [x] ~~**P2 · Level 1: Raeume innen noch ohne Kulisse**~~ (erledigt 19.11., claude/gameplay) — alle elf Raeume mit eigener Ausstattung je Typ (Klassenraeume unterschiedlich, Chemie, Bibliothek, Lehrerzimmer, Sekretariat, Turnhalle, Hausmeister, Keller), vorgezeichnet; n3-level1-raum.js: Mittel 52,7 -> 13,2 % leere Zeilen, alle unter 27 %. Raumschild zeigt den vollen Namen (vorher nach 9 Zeichen abgeschnitten). Durchsuchbare Moebel unveraendert, Bot gewinnt.
 

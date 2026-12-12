@@ -12,9 +12,14 @@ const KNOPF_MAX_QUER=+neu.match(/const KNOPF_MAX_QUER=(\d+)/)[1], LEISTE_MIN=+ne
 const NEU=new Function('KNOPF_MAX_QUER','LEISTE_TASTE','LEISTE_LUECKE',m[0]+';return {rechneAnordnung,rechneGespraech};')(KNOPF_MAX_QUER,+neu.match(/LEISTE_TASTE=(\d+)/)[1],+neu.match(/LEISTE_LUECKE=(\d+)/)[1]);
 
 /* Alter Stand: platziere() aus git mit Attrappen. */
-const alt=cp.execSync('git show 1b9cc71:nacht/mobil.js',{encoding:'utf8'});
-const fa=alt.slice(alt.indexOf('function platziere(){'),alt.indexOf('/* Schwierigkeits-Knoepfe'));
+/* Fehlt der Commit (flacher Klon, Cloud-Worktree), entfaellt nur der Vergleich - die Pruefungen
+   des neuen Stands (Leiste, Ueberlappung, MENUE, Gespraech) laufen trotzdem. */
+let alt=null;
+try{ alt=cp.execSync('git show 1b9cc71:nacht/mobil.js',{encoding:'utf8',stdio:['ignore','pipe','ignore']}); }
+catch(e){ console.log('Hinweis: Commit 1b9cc71 nicht da - Vorher/Nachher-Vergleich entfaellt.'); }
+const fa=alt?alt.slice(alt.indexOf('function platziere(){'),alt.indexOf('/* Schwierigkeits-Knoepfe')):'';
 function ALT(p){
+  if(!alt) return null;
   const erg={}; const mk=n=>({style:{},n});
   const els={'mb-aktion':mk('aktion'),'mb-zwei':mk('zwei'),'mb-block':mk('block'),'mb-x1':mk('x1'),'mb-x2':mk('x2')};
   const f=new Function('p','KNOPF_MAX_QUER','GROESSEN','deck','el','getComputedStyle','window','einst','html','cv','stick','stickId','stickHeim','wahlAn','out','bAktion','bZwei','bBlock','bX',
@@ -37,11 +42,11 @@ for(const [n,w,h] of G){
   const quer=w>h, bh=bild(w,h).h, leiste=quer&&h-bh>=LEISTE_MIN;
   const p={dw:w,dh:h,sU:0,sL:0,sR:0,quer,sk:1,leiste,leisteOben:bh,links:false};
   const a=ALT(Object.assign({},p)), b=NEU.rechneAnordnung(p);
-  const ra=rd(a), rb=rd(b), gleich=JSON.stringify(ra)===JSON.stringify(rb);
-  console.log('\n'+n+' '+w+'x'+h+' Bildhoehe '+bh+' Leiste '+(leiste?'ja':'nein')+'  -> '+(gleich?'UNVERAENDERT':'GEAENDERT'));
-  if(!leiste&&!gleich){ fehler++; console.log(' !! Telefon hat sich veraendert'); }
-  if(!gleich||leiste){
-    for(const k of ['x1','x2']){ console.log(' vorher '+rechteck(k,a[k])); console.log(' nachher '+rechteck(k,b[k])); }
+  const rb=rd(b), gleich=a?JSON.stringify(rd(a))===JSON.stringify(rb):null;
+  console.log('\n'+n+' '+w+'x'+h+' Bildhoehe '+bh+' Leiste '+(leiste?'ja':'nein')+'  -> '+(gleich===null?'OHNE VERGLEICH':gleich?'UNVERAENDERT':'GEAENDERT'));
+  if(!leiste&&gleich===false){ fehler++; console.log(' !! Telefon hat sich veraendert'); }
+  if(gleich!==true||leiste){
+    for(const k of ['x1','x2']){ if(a) console.log(' vorher '+rechteck(k,a[k])); console.log(' nachher '+rechteck(k,b[k])); }
     if(leiste){
       const E=['aktion','zwei','block','x1','x2'].map(k=>[k,b[k]]);
       for(const [k,e] of E){ if(e.y-e.d/2<bh-0.5){ fehler++; console.log(' !! '+k+' ragt ins Bild'); } }

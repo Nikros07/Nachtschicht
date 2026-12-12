@@ -14,7 +14,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="nacht/stil.css?v=202611190927">
+<link rel="stylesheet" href="nacht/stil.css?v=202612120412">
 </head>
 <body>
 <div id="cab">
@@ -37,32 +37,32 @@
   <div id="base"><span>LEVEL 8 - HEIMWEG</span><span>A D LAUFEN &nbsp; LEER SPRINGEN &nbsp; F VOLLBILD</span></div>
 </div>
 
-<script src="nacht/kern.js?v=202611190927"></script>
-<script src="nacht/geraet.js?v=202611190927"></script>
-<script src="nacht/bild.js?v=202611190927"></script>
-<script src="nacht/hud.js?v=202611190927"></script>
-<script src="nacht/ton.js?v=202611190927"></script>
-<script src="nacht/komfort.js?v=202611190927"></script>
-<script src="nacht/musik.js?v=202611190927"></script>
-<script src="nacht/songs.js?v=202611190927"></script>
-<script src="nacht/saft.js?v=202611190927"></script>
-<script src="nacht/stand.js?v=202611190927"></script>
-<script src="nacht/welt.js?v=202611190927"></script>
-<script src="nacht/kampf.js?v=202611190927"></script>
-<script src="nacht/nacht.js?v=202611190927"></script>
-<script src="nacht/dialog.js?v=202611190927"></script>
-<script src="nacht/eingabe.js?v=202611190927"></script>
-<script src="nacht/lehre.js?v=202611190927"></script>
-<script src="nacht/mobil.js?v=202611190927"></script>
-<script src="nacht/handy.js?v=202611190927"></script>
-<script src="nacht/texte.js?v=202611190927"></script>
-<script src="nacht/erzaehl.js?v=202611190927"></script>
-<script src="nacht/hilfe.js?v=202611190927"></script>
-<script src="nacht/erfolge.js?v=202611190927"></script>
-<script src="nacht/epilog.js?v=202611190927"></script>
-<script src="nacht/wertung.js?v=202611190927"></script>
-<script src="nacht/menue.js?v=202611190927"></script>
-<script src="nacht/pause.js?v=202611190927"></script>
+<script src="nacht/kern.js?v=202612120412"></script>
+<script src="nacht/geraet.js?v=202612120412"></script>
+<script src="nacht/bild.js?v=202612120412"></script>
+<script src="nacht/hud.js?v=202612120412"></script>
+<script src="nacht/ton.js?v=202612120412"></script>
+<script src="nacht/komfort.js?v=202612120412"></script>
+<script src="nacht/musik.js?v=202612120412"></script>
+<script src="nacht/songs.js?v=202612120412"></script>
+<script src="nacht/saft.js?v=202612120412"></script>
+<script src="nacht/stand.js?v=202612120412"></script>
+<script src="nacht/welt.js?v=202612120412"></script>
+<script src="nacht/kampf.js?v=202612120412"></script>
+<script src="nacht/nacht.js?v=202612120412"></script>
+<script src="nacht/dialog.js?v=202612120412"></script>
+<script src="nacht/eingabe.js?v=202612120412"></script>
+<script src="nacht/lehre.js?v=202612120412"></script>
+<script src="nacht/mobil.js?v=202612120412"></script>
+<script src="nacht/handy.js?v=202612120412"></script>
+<script src="nacht/texte.js?v=202612120412"></script>
+<script src="nacht/erzaehl.js?v=202612120412"></script>
+<script src="nacht/hilfe.js?v=202612120412"></script>
+<script src="nacht/erfolge.js?v=202612120412"></script>
+<script src="nacht/epilog.js?v=202612120412"></script>
+<script src="nacht/wertung.js?v=202612120412"></script>
+<script src="nacht/menue.js?v=202612120412"></script>
+<script src="nacht/pause.js?v=202612120412"></script>
 <script>
 /* ============================================================================
    NACHTSCHICHT - LEVEL 8: HEIMWEG (FINALES LEVEL)
@@ -217,9 +217,23 @@ const P = {
   neon:'#ff3d8b', neon2:'#42d9ff', gold:'#ffd447', rot:'#ff4d4d', gruen:'#48e08a',
   boden:'#20182a', bodenKante:'#4a3a58',
   /* Kulisse des Endkampfs (gedaempft, damit Kaempfer und Balken vorne bleiben) */
-  fensterG:'#ffd447', lampe:'#ffe9a0', hausDunkel:'#141224', hausMittel:'#1e1a30',
+  lampe:'#ffe9a0', hausDunkel:'#141224', hausMittel:'#1e1a30',
   stein:'#3a2326', steinFuge:'#2a1a1d', stahl:'#2b2a3c', stahlHell:'#4a4863',
-  container:'#2a4a38', baustelle:'#e0873a', beton:'#3a3640', sandBoden:'#4a3a28',
+  container:'#2a4a38', baustelle:'#e0873a', beton:'#3a3640',
+  /* Helfer: Sterne, Auto, Tonnen; Lichtfarben als "r,g,b" fuer kegel8/glut8 */
+  sternHell:'#ffffff99', sternMatt:'#ffffff44', autoLack:'#25263e', autoScheibe:'#3a4766', scheinwerfer:'#ffd44799', reifen:'#0a0912', felge:'#5a5878',
+  lichtLaterne:'255,233,160', lichtLampe:'255,200,90', lichtGold:'255,212,71', lichtMond:'216,220,238', lichtSonne:'255,160,80', lichtWarn:'224,135,58',
+  /* Runde 1 - Strasse */
+  strHimmelOben:'#0b0f2a', strHimmelUnten:'#2a1a40', mond:'#d8dcee', mondSchatten:'#0f1030', tonneGruen:'#2c3a34', tonneGrau:'#34303e',
+  bordstein:'#3a2f4e', strBodenOben:'#241d30', strBodenUnten:'#14101c', lochDunkel:'#0c0a14', gullyRippe:'#3a3050', dampf:'#c8c4e0',
+  /* Runde 2 - Hinterhof */
+  hofHimmelOben:'#101a30', hofHimmelUnten:'#2a2a44', kanteDunkel:'#1a1420', dachLicht:'#2e2638', fallrohr:'#2a2634', fensterAn:'rgba(255,212,71,.5)',
+  fensterAus:'#14121e', tuerRahmen:'#14101a', tuer:'#2a2230', tuerGriff:'#3a3046', containerRand:'#18281f', containerDach:'#1c3a2b',
+  hofBodenOben:'#1c241f', hofBodenUnten:'#101612', hofKante:'#2e3a32', pfuetze:'rgba(60,90,120,.25)',
+  /* Runde 3 - Baustelle */
+  bauHimmelOben:'#1b1a38', bauHimmelMitte:'#5a3358', bauHimmelUnten:'#b8603e', sonne:'#f0a860', stadtFern:'#2a1c30', sonnenSchimmer:'rgba(255,160,80,.08)',
+  kran:'#171220', haken:'#3a2a30', stuetze:'#2c2832', geruestBrett:'#3a2a22', mischer:'#e0873a99', mischerTrommel:'#a05a28',
+  sand:'#6a5236', warnDunkel:'#6a4322', warnHell:'#8a8478', bauBodenOben:'#3a2c1c', bauBodenUnten:'#1c150e', bauKante:'#4a3720',
 };
 
 /* ==========================================================================
@@ -455,12 +469,13 @@ function druckSprung(){
   if(S.modus==='titel'){ starte(); return; }
   if(S.modus==='intro'){ S.szeneT+=99; return; }
   if(S.modus==='ende'){ neuesSpiel(); return; }
-  if(S.modus==='pause'){ S.modus='spiel'; return; }
+  if(S.modus==='pause'){ pauseTaste(); return; }   /* zurueck in den Modus vor der Pause, nicht fest 'spiel' */
   if(S.modus==='cutscene'||S.modus==='finale') return;
   sprungPuffer.push(S.t); sprungAn=true;
 }
 function druckAktion(){
   if(erzaehlTaste()) return;
+  if(S.modus==='pause') return;   /* auch das Gespraech steht in der Pause still */
   if(typeof gespraechAktiv==='function'&&gespraechAktiv()){ ensureAudio(); gespraechBestaetigen(); return; }
   ensureAudio();
   if(S.modus==='titel'){ starte(); return; }
@@ -488,7 +503,7 @@ addEventListener('keydown',e=>{
   if(keys[e.code]) return; keys[e.code]=true;
   if(['ArrowLeft','KeyA'].includes(e.code)){ e.preventDefault(); linksAn=true; }
   if(['ArrowRight','KeyD'].includes(e.code)){ e.preventDefault(); rechtsAn=true; }
-  if(e.code==='Space'){ e.preventDefault(); druckSprung(); }
+  if(e.code==='Space'){ e.preventDefault(); e.pauseEnde=S&&S.modus==='pause'; druckSprung(); }
   if(['KeyE','Enter'].includes(e.code)){ e.preventDefault(); aktionGehalten=true; druckAktion(); }
 });
 addEventListener('keyup',e=>{ keys[e.code]=false;
@@ -517,7 +532,8 @@ addEventListener('keydown',e=>{
   if(['ShiftLeft','ShiftRight'].includes(e.code)){ e.preventDefault(); if(S) S.blockAn=true; }
   /* Die Ausweichrolle lag bisher NUR auf dem alten Touch-Knopf - auf der
      Tastatur gab es sie im Finale gar nicht. Leertaste wie in Level 3 und 4. */
-  if(e.code==='Space'&&S&&S.modus==='kampf'){ e.preventDefault(); rolleGedrueckt=true; }
+  /* Leertaste, die gerade die Pause beendet hat, rollt nicht zusaetzlich (pauseEnde setzt der Hoerer oben). */
+  if(e.code==='Space'&&S&&S.modus==='kampf'&&!e.pauseEnde){ e.preventDefault(); rolleGedrueckt=true; }
   if(['ArrowUp','KeyW'].includes(e.code)) hochAn=true;
   if(['ArrowDown','KeyS'].includes(e.code)) runterAn=true;
 });
@@ -1602,9 +1618,9 @@ function baueEnde(){
    Heimweg und faerbt das Ende ein.
    ========================================================================== */
 const ARENEN = [
-  { name:'DIE STRASSE',   himmel:'#12101f', boden:'#1d1728', kante:'#3a2f4e' },
-  { name:'DER HINTERHOF', himmel:'#0f1418', boden:'#18201c', kante:'#2e3a32' },
-  { name:'DIE BAUSTELLE', himmel:'#1a1410', boden:'#241c14', kante:'#4a3720' },
+  { name:'DIE STRASSE' },
+  { name:'DER HINTERHOF' },
+  { name:'DIE BAUSTELLE' },
 ];
 
 function phase8(){
@@ -1884,7 +1900,7 @@ function himmelVerlauf8(x,w,oben,unten,bis){
   x.fillStyle=g; x.fillRect(0,0,w,bis);
 }
 function sterne8(x,w,n,bisY){
-  for(let i=0;i<n;i++){ x.fillStyle=i%5===0?'#ffffff99':'#ffffff44';
+  for(let i=0;i<n;i++){ x.fillStyle=i%5===0?P.sternHell:P.sternMatt;
     x.fillRect((i*47+13)%w,(i*29)%bisY+3,1,1); }
 }
 /* Lichtkegel: Dreieck von (lx,ly) nach unten, nach unten hin durchsichtig. */
@@ -1904,7 +1920,7 @@ function fenster8(x,bx,by,bw,bh,seed,hell){
   for(let wy=by+6,j=0;wy<by+bh-6;wy+=10,j++)
     for(let wx=bx+5,i=0;wx<bx+bw-8;wx+=12,i++){
       const an=((seed*7+i*5+j*3)%5)<2;
-      rechteck8(x,an?'rgba(255,212,71,'+hell+')':'rgba(0,0,0,.28)',wx,wy,5,6);
+      rechteck8(x,an?'rgba('+P.lichtGold+','+hell+')':'rgba(0,0,0,.28)',wx,wy,5,6);
       if(an) rechteck8(x,'rgba(255,255,255,.1)',wx,wy,5,1);
     }
 }
@@ -1920,52 +1936,52 @@ function haeuserReihe8(x,w,yh,farbe,hmin,hspan,breite,seed,hell){
 function laterne8(x,lx,yh,hoehe){
   rechteck8(x,P.stahl,lx,yh-hoehe,1,hoehe);
   rechteck8(x,P.stahl,lx-2,yh-hoehe,6,1);
-  kegel8(x,lx+1,yh-hoehe+1,26,hoehe+8,'255,233,160',KULISSE8.kegelAlpha);
-  glut8(x,lx+1,yh-hoehe+1,9,'255,233,160',.28);
+  kegel8(x,lx+1,yh-hoehe+1,26,hoehe+8,P.lichtLaterne,KULISSE8.kegelAlpha);
+  glut8(x,lx+1,yh-hoehe+1,9,P.lichtLaterne,.28);
   rechteck8(x,P.lampe,lx-1,yh-hoehe,4,2);
-  glut8(x,lx+1,yh+9,26,'255,233,160',.08);          // Lichtfleck auf dem Boden
+  glut8(x,lx+1,yh+9,26,P.lichtLaterne,.08);          // Lichtfleck auf dem Boden
 }
 function tonne8(x,tx,yh,farbe){
   rechteck8(x,farbe,tx,yh-12,9,12); rechteck8(x,'rgba(255,255,255,.12)',tx,yh-12,9,1);
   rechteck8(x,'rgba(0,0,0,.35)',tx+1,yh-8,7,1); rechteck8(x,'rgba(0,0,0,.35)',tx+1,yh-4,7,1);
-  rechteck8(x,'#4a4863',tx-1,yh-14,11,2);
+  rechteck8(x,P.stahlHell,tx-1,yh-14,11,2);
 }
 function auto8(x,ax,yh){
-  rechteck8(x,'#25263e',ax,yh-11,44,8);                // Karosserie
-  rechteck8(x,'#25263e',ax+9,yh-17,26,7);              // Dach
-  rechteck8(x,'#3a4766',ax+11,yh-16,10,5); rechteck8(x,'#3a4766',ax+23,yh-16,10,5);   // Scheiben
+  rechteck8(x,P.autoLack,ax,yh-11,44,8);                // Karosserie
+  rechteck8(x,P.autoLack,ax+9,yh-17,26,7);              // Dach
+  rechteck8(x,P.autoScheibe,ax+11,yh-16,10,5); rechteck8(x,P.autoScheibe,ax+23,yh-16,10,5);   // Scheiben
   rechteck8(x,'rgba(255,255,255,.1)',ax,yh-11,44,1);
-  rechteck8(x,'#ffd44799',ax+42,yh-9,2,2);             // Scheinwerfer
-  glut8(x,ax+44,yh-8,9,'255,212,71',.14);
-  rechteck8(x,'#0a0912',ax+6,yh-4,8,5); rechteck8(x,'#0a0912',ax+30,yh-4,8,5);        // Raeder
-  rechteck8(x,'#5a5878',ax+9,yh-2,2,2); rechteck8(x,'#5a5878',ax+33,yh-2,2,2);
+  rechteck8(x,P.scheinwerfer,ax+42,yh-9,2,2);             // Scheinwerfer
+  glut8(x,ax+44,yh-8,9,P.lichtGold,.14);
+  rechteck8(x,P.reifen,ax+6,yh-4,8,5); rechteck8(x,P.reifen,ax+30,yh-4,8,5);        // Raeder
+  rechteck8(x,P.felge,ax+9,yh-2,2,2); rechteck8(x,P.felge,ax+33,yh-2,2,2);
 }
 
 /* RUNDE 1 - DIE STRASSE: Nacht, Mond, beleuchtete Haeuser, Laternen */
 function malStrasse8(x,w,h){
   const yh=KULISSE8.horizont;
-  himmelVerlauf8(x,w,'#0b0f2a','#2a1a40',yh);
+  himmelVerlauf8(x,w,P.strHimmelOben,P.strHimmelUnten,yh);
   sterne8(x,w,70,60);
-  x.fillStyle='#d8dcee'; x.beginPath(); x.arc(Math.round(w*0.76),34,8,0,Math.PI*2); x.fill();
-  x.fillStyle='#0f1030'; x.beginPath(); x.arc(Math.round(w*0.76)+4,31,7,0,Math.PI*2); x.fill();
-  glut8(x,Math.round(w*0.76),34,26,'216,220,238',.1);
+  x.fillStyle=P.mond; x.beginPath(); x.arc(Math.round(w*0.76),34,8,0,Math.PI*2); x.fill();
+  x.fillStyle=P.mondSchatten; x.beginPath(); x.arc(Math.round(w*0.76)+4,31,7,0,Math.PI*2); x.fill();
+  glut8(x,Math.round(w*0.76),34,26,P.lichtMond,.1);
   haeuserReihe8(x,w,yh-12,P.hausDunkel,38,32,34,1,KULISSE8.fensterAlpha*0.6);
   haeuserReihe8(x,w,yh,P.hausMittel,24,26,46,5,KULISSE8.fensterAlpha);
   for(const f of [0.2,0.55,0.88]) laterne8(x,Math.round(w*f),yh,44);
-  tonne8(x,Math.round(w*0.06),yh,'#2c3a34'); tonne8(x,Math.round(w*0.06)+12,yh,'#34303e');
+  tonne8(x,Math.round(w*0.06),yh,P.tonneGruen); tonne8(x,Math.round(w*0.06)+12,yh,P.tonneGrau);
   auto8(x,Math.round(w*0.66),yh);
-  rechteck8(x,'#3a2f4e',0,yh-2,w,2);                   // Bordstein
-  const gb=x.createLinearGradient(0,yh,0,h); gb.addColorStop(0,'#241d30'); gb.addColorStop(1,'#14101c');
+  rechteck8(x,P.bordstein,0,yh-2,w,2);                   // Bordstein
+  const gb=x.createLinearGradient(0,yh,0,h); gb.addColorStop(0,P.strBodenOben); gb.addColorStop(1,P.strBodenUnten);
   x.fillStyle=gb; x.fillRect(0,yh,w,h-yh);
   for(let px=4;px<w;px+=28) rechteck8(x,'rgba(255,255,255,.07)',px,yh+26,12,1);   // Fahrbahnmarkierung
   const gx=Math.round(w*0.42);                          // Gullydeckel
-  rechteck8(x,'#0c0a14',gx,yh+7,14,4);
-  for(let i=1;i<14;i+=3) rechteck8(x,'#3a3050',gx+i,yh+7,1,4);
+  rechteck8(x,P.lochDunkel,gx,yh+7,14,4);
+  for(let i=1;i<14;i+=3) rechteck8(x,P.gullyRippe,gx+i,yh+7,1,4);
 }
 /* RUNDE 2 - DER HINTERHOF: Backsteinwand, Feuertreppe, Container, Lampe ueber der Tuer */
 function malHinterhof8(x,w,h){
   const yh=KULISSE8.horizont;
-  himmelVerlauf8(x,w,'#101a30','#2a2a44',16);           // schmaler Himmelsstreifen
+  himmelVerlauf8(x,w,P.hofHimmelOben,P.hofHimmelUnten,16);           // schmaler Himmelsstreifen
   rechteck8(x,P.stein,0,14,w,yh-14);
   for(let by=14,j=0;by<yh;by+=4,j++){                   // Fugen
     rechteck8(x,P.steinFuge,0,by,w,1);
@@ -1976,13 +1992,13 @@ function malHinterhof8(x,w,h){
   const dunkel=x.createLinearGradient(0,14,0,yh);       // nach oben dunkler: ruhig hinter HUD
   dunkel.addColorStop(0,'rgba(8,6,15,.7)'); dunkel.addColorStop(1,'rgba(8,6,15,.1)');
   x.fillStyle=dunkel; x.fillRect(0,14,w,yh-14);
-  rechteck8(x,'#1a1420',0,12,w,3); rechteck8(x,'#2e2638',0,12,w,1);   // Dachkante
-  rechteck8(x,'#2a2634',Math.round(w*0.46),14,3,yh-14);               // Fallrohr
+  rechteck8(x,P.kanteDunkel,0,12,w,3); rechteck8(x,P.dachLicht,0,12,w,1);   // Dachkante
+  rechteck8(x,P.fallrohr,Math.round(w*0.46),14,3,yh-14);               // Fallrohr
   // Fenster mit Licht
   for(const [f,y,an] of [[0.12,36,true],[0.12,64,false],[0.84,40,true]]){
     const fx=Math.round(w*f);
-    rechteck8(x,'#0c0a14',fx-1,y-1,12,16);
-    rechteck8(x,an?'rgba(255,212,71,.5)':'#14121e',fx,y,10,14);
+    rechteck8(x,P.lochDunkel,fx-1,y-1,12,16);
+    rechteck8(x,an?P.fensterAn:P.fensterAus,fx,y,10,14);
     rechteck8(x,'rgba(0,0,0,.45)',fx+4,y,1,14); rechteck8(x,'rgba(0,0,0,.45)',fx,y+6,10,1);
   }
   // Feuertreppe
@@ -1998,16 +2014,16 @@ function malHinterhof8(x,w,h){
   rechteck8(x,P.stahl,fx0+38,100,1,18);                              // Leiter bis zum Boden
   // Tuer mit Lampe darueber
   const tx=Math.round(w*0.27);
-  rechteck8(x,'#14101a',tx-1,yh-34,18,35); rechteck8(x,'#2a2230',tx,yh-33,16,33);
-  rechteck8(x,'#3a3046',tx+11,yh-17,2,2);
-  kegel8(x,tx+8,yh-44,30,50,'255,200,90',KULISSE8.kegelAlpha+0.04);
-  glut8(x,tx+8,yh-43,22,'255,200,90',.22);
+  rechteck8(x,P.tuerRahmen,tx-1,yh-34,18,35); rechteck8(x,P.tuer,tx,yh-33,16,33);
+  rechteck8(x,P.tuerGriff,tx+11,yh-17,2,2);
+  kegel8(x,tx+8,yh-44,30,50,P.lichtLampe,KULISSE8.kegelAlpha+0.04);
+  glut8(x,tx+8,yh-43,22,P.lichtLampe,.22);
   rechteck8(x,P.stahl,tx+4,yh-46,8,3); rechteck8(x,P.lampe,tx+5,yh-44,6,2);
   // Container
   const cx=Math.round(w*0.8);
-  rechteck8(x,'#18281f',cx-1,yh-27,47,28); rechteck8(x,P.container,cx,yh-26,45,26);
+  rechteck8(x,P.containerRand,cx-1,yh-27,47,28); rechteck8(x,P.container,cx,yh-26,45,26);
   for(let r=3;r<45;r+=5) rechteck8(x,'rgba(0,0,0,.3)',cx+r,yh-24,1,22);
-  rechteck8(x,'#1c3a2b',cx-2,yh-29,49,4); rechteck8(x,'rgba(255,255,255,.12)',cx-2,yh-29,49,1);
+  rechteck8(x,P.containerDach,cx-2,yh-29,49,4); rechteck8(x,'rgba(255,255,255,.12)',cx-2,yh-29,49,1);
   // Graffiti (neon, halb durchsichtig): Krone und Schlangenlinie
   x.globalAlpha=.55; x.fillStyle=P.neon;
   const kr=['..N...N...N..','..NN.NNN.NN..','..NNNNNNNNN..','..NNNNNNNNN..','..NNNNNNNNN..'];
@@ -2017,58 +2033,58 @@ function malHinterhof8(x,w,h){
   for(let i=0;i<24;i++) x.fillRect(gxk-2+i*1.4,gyk+14+Math.round(Math.sin(i*.8)*2),2,2);
   x.globalAlpha=1;
   // Boden
-  const gb=x.createLinearGradient(0,yh,0,h); gb.addColorStop(0,'#1c241f'); gb.addColorStop(1,'#101612');
+  const gb=x.createLinearGradient(0,yh,0,h); gb.addColorStop(0,P.hofBodenOben); gb.addColorStop(1,P.hofBodenUnten);
   x.fillStyle=gb; x.fillRect(0,yh-2,w,h-yh+2);
-  rechteck8(x,'#2e3a32',0,yh-2,w,1);
+  rechteck8(x,P.hofKante,0,yh-2,w,1);
   for(let px=0;px<w;px+=20) rechteck8(x,'rgba(0,0,0,.25)',px,yh+10+((px/20)%3)*14,20,1);   // Plattenfugen
-  glut8(x,tx+8,yh+10,26,'255,200,90',.1);
-  rechteck8(x,'rgba(60,90,120,.25)',Math.round(w*0.62),yh+30,26,3);                         // Pfuetze
+  glut8(x,tx+8,yh+10,26,P.lichtLampe,.1);
+  rechteck8(x,P.pfuetze,Math.round(w*0.62),yh+30,26,3);                         // Pfuetze
 }
 /* RUNDE 3 - DIE BAUSTELLE: Sonnenaufgang, Kran, Rohbau, Bauzaun */
 function malBaustelle8(x,w,h){
   const yh=KULISSE8.horizont;
   const g=x.createLinearGradient(0,0,0,yh);
-  g.addColorStop(0,'#1b1a38'); g.addColorStop(.55,'#5a3358'); g.addColorStop(1,'#b8603e');
+  g.addColorStop(0,P.bauHimmelOben); g.addColorStop(.55,P.bauHimmelMitte); g.addColorStop(1,P.bauHimmelUnten);
   x.fillStyle=g; x.fillRect(0,0,w,yh);
   sterne8(x,w,24,30);
   const sx=Math.round(w*0.3);
-  glut8(x,sx,yh-14,60,'255,160,80',.3);
-  x.fillStyle='#f0a860'; x.beginPath(); x.arc(sx,yh-12,14,Math.PI,0); x.fill();   // halbe Sonne
-  haeuserReihe8(x,w,yh-3,'#2a1c30',5,9,40,9,0);                                  // ferne Stadt, niedrige Silhouette
-  rechteck8(x,'rgba(255,160,80,.08)',0,yh-30,w,30);
+  glut8(x,sx,yh-14,60,P.lichtSonne,.3);
+  x.fillStyle=P.sonne; x.beginPath(); x.arc(sx,yh-12,14,Math.PI,0); x.fill();   // halbe Sonne
+  haeuserReihe8(x,w,yh-3,P.stadtFern,5,9,40,9,0);                                  // ferne Stadt, niedrige Silhouette
+  rechteck8(x,P.sonnenSchimmer,0,yh-30,w,30);
   // Kran
   const kx=Math.round(w*0.74);
-  rechteck8(x,'#171220',kx,22,4,yh-22);
-  for(let y=26;y<yh-4;y+=8){ rechteck8(x,'#171220',kx-1,y,6,1); }
-  rechteck8(x,'#171220',kx-52,22,96,3);                                          // Ausleger
-  rechteck8(x,'#171220',kx+32,18,12,8);                                          // Gegengewicht
-  rechteck8(x,'#171220',kx-52,25,1,26); rechteck8(x,'#3a2a30',kx-53,50,3,5);     // Seil + Haken
-  rechteck8(x,P.baustelle,kx+1,14,2,2); glut8(x,kx+2,15,8,'224,135,58',.3);       // Warnlicht, stetig
+  rechteck8(x,P.kran,kx,22,4,yh-22);
+  for(let y=26;y<yh-4;y+=8){ rechteck8(x,P.kran,kx-1,y,6,1); }
+  rechteck8(x,P.kran,kx-52,22,96,3);                                          // Ausleger
+  rechteck8(x,P.kran,kx+32,18,12,8);                                          // Gegengewicht
+  rechteck8(x,P.kran,kx-52,25,1,26); rechteck8(x,P.haken,kx-53,50,3,5);     // Seil + Haken
+  rechteck8(x,P.baustelle,kx+1,14,2,2); glut8(x,kx+2,15,8,P.lichtWarn,.3);       // Warnlicht, stetig
   // Rohbau mit Stuetzen und Decken
   const rx=Math.round(w*0.46), rw=Math.round(w*0.2);
   for(let k=0;k<3;k++){ const fy=yh-12-k*22;
     rechteck8(x,P.beton,rx,fy,rw,3); rechteck8(x,'rgba(255,255,255,.07)',rx,fy,rw,1);
-    for(let sxp=rx;sxp<=rx+rw-2;sxp+=Math.round(rw/3)) rechteck8(x,'#2c2832',sxp,fy-19,3,19);
+    for(let sxp=rx;sxp<=rx+rw-2;sxp+=Math.round(rw/3)) rechteck8(x,P.stuetze,sxp,fy-19,3,19);
   }
   rechteck8(x,'rgba(0,0,0,.3)',rx,yh-70,rw,58);
   // Geruest links
   const gx0=Math.round(w*0.04);
   for(let k=0;k<4;k++){ rechteck8(x,P.stahl,gx0+k*14,yh-58,2,58); }
-  for(let y=yh-58;y<yh;y+=14){ rechteck8(x,P.stahlHell,gx0,y,44,1); rechteck8(x,'#3a2a22',gx0,y+1,44,2); }
+  for(let y=yh-58;y<yh;y+=14){ rechteck8(x,P.stahlHell,gx0,y,44,1); rechteck8(x,P.geruestBrett,gx0,y+1,44,2); }
   // Betonmischer und Sandhaufen
   const mx=Math.round(w*0.24);
-  rechteck8(x,'#e0873a99',mx,yh-12,12,9); rechteck8(x,'#a05a28',mx+2,yh-14,8,3);
-  rechteck8(x,'#0a0912',mx+1,yh-3,3,3); rechteck8(x,'#0a0912',mx+9,yh-3,3,3);
-  x.fillStyle='#6a5236'; x.beginPath(); x.moveTo(Math.round(w*0.9),yh); x.lineTo(Math.round(w*0.9)+14,yh-11);
+  rechteck8(x,P.mischer,mx,yh-12,12,9); rechteck8(x,P.mischerTrommel,mx+2,yh-14,8,3);
+  rechteck8(x,P.reifen,mx+1,yh-3,3,3); rechteck8(x,P.reifen,mx+9,yh-3,3,3);
+  x.fillStyle=P.sand; x.beginPath(); x.moveTo(Math.round(w*0.9),yh); x.lineTo(Math.round(w*0.9)+14,yh-11);
   x.lineTo(Math.round(w*0.9)+34,yh); x.closePath(); x.fill();
   // Bauzaun mit Warnstreifen
-  for(let fxp=0;fxp<w;fxp+=12){ rechteck8(x,'#2a2230',fxp,yh-9,11,8);
-    rechteck8(x,((fxp/12)%2)?'#6a4322':'#8a8478',fxp,yh-8,11,2); rechteck8(x,'rgba(0,0,0,.35)',fxp,yh-5,11,1); }
-  rechteck8(x,'#1a1420',0,yh-10,w,1);
-  const gb=x.createLinearGradient(0,yh,0,h); gb.addColorStop(0,'#3a2c1c'); gb.addColorStop(1,'#1c150e');
+  for(let fxp=0;fxp<w;fxp+=12){ rechteck8(x,P.tuer,fxp,yh-9,11,8);
+    rechteck8(x,((fxp/12)%2)?P.warnDunkel:P.warnHell,fxp,yh-8,11,2); rechteck8(x,'rgba(0,0,0,.35)',fxp,yh-5,11,1); }
+  rechteck8(x,P.kanteDunkel,0,yh-10,w,1);
+  const gb=x.createLinearGradient(0,yh,0,h); gb.addColorStop(0,P.bauBodenOben); gb.addColorStop(1,P.bauBodenUnten);
   x.fillStyle=gb; x.fillRect(0,yh-2,w,h-yh+2);
-  rechteck8(x,'#4a3720',0,yh-2,w,1);
-  glut8(x,sx,yh+8,70,'255,160,80',.07);
+  rechteck8(x,P.bauKante,0,yh-2,w,1);
+  glut8(x,sx,yh+8,70,P.lichtSonne,.07);
   for(let px=8;px<w;px+=37) rechteck8(x,'rgba(0,0,0,.22)',px,yh+14+((px/37)%3)*16,10,2);       // Reifenspuren, Schotter
 }
 const KULISSEN8=[malStrasse8,malHinterhof8,malBaustelle8];
@@ -2080,7 +2096,7 @@ function zeichneDampf8(){
   for(let k=0;k<2;k++){
     const f=((S.t/KULISSE8.dampfSek)+k*.5)%1;
     ctx.globalAlpha=KULISSE8.dampfAlpha*Math.sin(f*Math.PI);
-    ctx.fillStyle='#c8c4e0';
+    ctx.fillStyle=P.dampf;
     const px=Math.round(gx+Math.sin(f*5+k)*3), py=Math.round(yh+8-f*26);
     ctx.fillRect(px-2,py,5,3); ctx.fillRect(px-4,py+3,9,3);
   }
@@ -2088,7 +2104,7 @@ function zeichneDampf8(){
 }
 
 function zeichneKampf8(){
-  const A=ARENEN[S.arena], s=S.spielerK, g=S.gegner;
+  const s=S.spielerK, g=S.gegner;
   ctx.drawImage(kulisseBild8(S.arena),0,0);
   if(S.arena===0) zeichneDampf8();
   ctx.fillStyle='#00000044'; ctx.fillRect(0,bodenY(1)+3,W,H-bodenY(1));

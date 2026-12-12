@@ -14,7 +14,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="nacht/stil.css?v=202611190927">
+<link rel="stylesheet" href="nacht/stil.css?v=202612120412">
 </head>
 <body>
 <div id="cab">
@@ -37,31 +37,31 @@
   <div id="base"><span>LEVEL 7 - RUHEPAUSE</span><span>M TON &nbsp; P PAUSE &nbsp; F VOLLBILD</span></div>
 </div>
 
-<script src="nacht/kern.js?v=202611190927"></script>
-<script src="nacht/geraet.js?v=202611190927"></script>
-<script src="nacht/bild.js?v=202611190927"></script>
-<script src="nacht/hud.js?v=202611190927"></script>
-<script src="nacht/ton.js?v=202611190927"></script>
-<script src="nacht/komfort.js?v=202611190927"></script>
-<script src="nacht/musik.js?v=202611190927"></script>
-<script src="nacht/songs.js?v=202611190927"></script>
-<script src="nacht/saft.js?v=202611190927"></script>
-<script src="nacht/stand.js?v=202611190927"></script>
-<script src="nacht/welt.js?v=202611190927"></script>
-<script src="nacht/nacht.js?v=202611190927"></script>
-<script src="nacht/dialog.js?v=202611190927"></script>
-<script src="nacht/eingabe.js?v=202611190927"></script>
-<script src="nacht/lehre.js?v=202611190927"></script>
-<script src="nacht/mobil.js?v=202611190927"></script>
-<script src="nacht/handy.js?v=202611190927"></script>
-<script src="nacht/texte.js?v=202611190927"></script>
-<script src="nacht/erzaehl.js?v=202611190927"></script>
-<script src="nacht/hilfe.js?v=202611190927"></script>
-<script src="nacht/erfolge.js?v=202611190927"></script>
-<script src="nacht/epilog.js?v=202611190927"></script>
-<script src="nacht/wertung.js?v=202611190927"></script>
-<script src="nacht/menue.js?v=202611190927"></script>
-<script src="nacht/pause.js?v=202611190927"></script>
+<script src="nacht/kern.js?v=202612120412"></script>
+<script src="nacht/geraet.js?v=202612120412"></script>
+<script src="nacht/bild.js?v=202612120412"></script>
+<script src="nacht/hud.js?v=202612120412"></script>
+<script src="nacht/ton.js?v=202612120412"></script>
+<script src="nacht/komfort.js?v=202612120412"></script>
+<script src="nacht/musik.js?v=202612120412"></script>
+<script src="nacht/songs.js?v=202612120412"></script>
+<script src="nacht/saft.js?v=202612120412"></script>
+<script src="nacht/stand.js?v=202612120412"></script>
+<script src="nacht/welt.js?v=202612120412"></script>
+<script src="nacht/nacht.js?v=202612120412"></script>
+<script src="nacht/dialog.js?v=202612120412"></script>
+<script src="nacht/eingabe.js?v=202612120412"></script>
+<script src="nacht/lehre.js?v=202612120412"></script>
+<script src="nacht/mobil.js?v=202612120412"></script>
+<script src="nacht/handy.js?v=202612120412"></script>
+<script src="nacht/texte.js?v=202612120412"></script>
+<script src="nacht/erzaehl.js?v=202612120412"></script>
+<script src="nacht/hilfe.js?v=202612120412"></script>
+<script src="nacht/erfolge.js?v=202612120412"></script>
+<script src="nacht/epilog.js?v=202612120412"></script>
+<script src="nacht/wertung.js?v=202612120412"></script>
+<script src="nacht/menue.js?v=202612120412"></script>
+<script src="nacht/pause.js?v=202612120412"></script>
 <script>
 /* ============================================================================
    NACHTSCHICHT - LEVEL 7: SPAETI
@@ -558,7 +558,9 @@ function listeTakt(dt){
   LISTE.forEach((a,i)=>{
     if(!a.fertig()||S.striche[a.id]!==undefined) return;
     S.striche[a.id]=0;
-    if(typeof SAFT!=='undefined') SAFT.erfolg(14+Math.round(textW(a.text)/2),24+i*7,'ERLEDIGT');
+    /* Popup rechts neben der Listenunterlage (endet x 79), nicht auf der eigenen Zeile:
+       dort verdeckte es 0,9 s lang die Punkte darunter und daneben. */
+    if(typeof SAFT!=='undefined') SAFT.erfolg(84+Math.ceil(textW('ERLEDIGT')/2),24+i*7,'ERLEDIGT');
   });
   for(const k in S.striche) S.striche[k]+=dt;
 }
@@ -741,6 +743,8 @@ const INTRO=[
 ];
 function starte(){ neuesSpiel(); kapitelZeigen(7); S.modus='intro'; S.szene=0; S.szeneT=0; piep(330,.1,'sine',.04); }
 function starteLevel(){ S.modus='spiel'; spaetiZuruecksetzen();
+  /* Was schon beim Start erledigt ist (BANK-RUNDE ohne Crew), steht gleich durchgestrichen da - ohne Popup. */
+  for(const a of LISTE) if(a.fertig()) S.striche[a.id]=TUNE.durchstrichSek;
   zeigeHinweis('WASSER UND WAS ZU ESSEN. GELD: '+wert('geld')+' EURO',5);
   HILFE.ziel('WASSER UND SNACK KAUFEN - AN DER KASSE');
   if(wert('geld')<TUNE.preisWasser+TUNE.preisSnack){ hilfeTipp('pleite','ZU WENIG GELD: PFAND SAMMELN ODER WERFEN','ZU WENIG GELD: PFAND SAMMELN ODER WERFEN'); hilfeTipp('heinz','HEINZ SAMMELT AUCH PFAND - SEI SCHNELLER','HEINZ SAMMELT AUCH PFAND - SEI SCHNELLER'); }
@@ -767,7 +771,7 @@ function update(dt){
   S.blitz=Math.max(0,S.blitz-dt*2.2);
   if(S.hinweisT>0) S.hinweisT-=dt;
   if(S.meldungT>0) S.meldungT-=dt;
-  listeTakt(dt);
+  if(S.modus!=='titel'&&S.modus!=='intro') listeTakt(dt);   // vor dem Start keine ERLEDIGT-Popups
   if(S.modus==='pause'||S.modus==='titel') return;
   if(S.modus==='intro'){ intro(dt); return; }
   if(S.karte){ karteTakt(dt); return; }
@@ -1233,8 +1237,11 @@ function zeichneSzene(){
   liste.push({t:PFANDWURF.t, mal:()=>{
     const y=bodenY(PFANDWURF.t)-SPR.pfand.length;
     sprite(SPR.pfand,PFANDWURF.x-1,y);
-    if(Math.abs(PFANDWURF.x-S.x)<60) text('PFANDWURF',PFANDWURF.x-textW('PFANDWURF')/2,y-9,P.dim);
-    if(naechst&&naechst.obj===PFANDWURF&&blink) text(aktionsMarke(),PFANDWURF.x-1,y-17,P.gold); }});
+    /* Schild und Taste in Kopfhoehe einer Figur (wie bei figur()): wer zielt, steht genau hier
+       und wird nach dem Stand gezeichnet - knapp ueber der Flasche lag PFANDWURF hinter ihm. */
+    const kopf=bodenY(PFANDWURF.t)-SPR.steh.length;
+    if(Math.abs(PFANDWURF.x-S.x)<60) text('PFANDWURF',PFANDWURF.x-textW('PFANDWURF')/2,kopf-9,P.dim);
+    if(naechst&&naechst.obj===PFANDWURF&&blink) text(aktionsMarke(),PFANDWURF.x-1,kopf-16,P.gold); }});
   liste.push({t:PFANDKISTE.t, mal:()=>{
     const y=bodenY(PFANDKISTE.t)-SPR.kiste.length;
     outline(SPR.kiste,PFANDKISTE.x-10,y,1,.5); sprite(SPR.kiste,PFANDKISTE.x-10,y); }});

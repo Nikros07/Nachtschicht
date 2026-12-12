@@ -696,3 +696,15 @@ angesehen und, wo nötig, nachgebessert.
 - **Raumschild:** zeigt jetzt den vollen Namen.
 - **Tests:** Prüfliste grün, Bot gewinnt Level 1.
 - **Ungeprüft:** Ton, echtes Gerät.
+
+---
+
+## 2026-12-12 — Nacht — Test und Bau (Routine „Limit nutzen", 4 Agents parallel)
+
+Start-Commit: `9ff4124` (main). `claude/nacht` per `merge -s ours` wieder an main angebunden (`970fd15`).
+Test: Prüfliste 25/25 grün, flagcheck 0 verloren, nachttest grün, 8 Bots gewinnen (gemessen).
+Erledigt (Hashes und Messzahlen in NACHT-TODO unter „Erledigt (Nacht)", Eintrag 12.12.):
+e575de6, 644fc6a, cd775b8, 6b8019a, 74b665e, 71cb383, 08e8ae7, 13c97b9, 7eed94c, 5332e01,
+9b94a99, 868729e, 187201f, e91cd1b, 1aeacb2; L8-Ansage-Popups bereits erfüllt.
+Nicht gebaut (Story-Antwort nötig): Level-2-Trikot, Level-5-Mia-Noten. Neu offen: Stick/Sprung hochkant GROSS (P2).
+Ende: Prüfliste 31/31 grün. Als Nächstes oben: Stick/Sprung hochkant GROSS.

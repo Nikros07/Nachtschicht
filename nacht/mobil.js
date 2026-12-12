@@ -320,6 +320,9 @@ function rechneAnordnung(p){
   if(leiste) k=Math.min(k,Math.round((dh-leisteOben-sU)/1.4));
   const s=Math.round(k*0.72), luecke=Math.round(k*0.12), rand=Math.round(k*0.2);
   const links=p.links, vz=links?-1:1;
+  /* Sicherheitsrand auf der Seite des Sticks (links-haendig: rechts) - sonst ragt er bei einem
+     Kamera-Loch nur rechts hinein und ist kein Spiegelbild (test/mobil.test.js). */
+  const sStick=links?sR:sL;
   const cx=links?(rand+sL+k/2):(dw-rand-sR-k/2), cy=dh-rand-sU-k/2;
   const R=k/2+s/2+luecke, R2=R+s*0.95+luecke;
   const o={ k:k, cx:cx, cy:cy, aktion:{x:cx,y:cy,d:k} };
@@ -339,7 +342,7 @@ function rechneAnordnung(p){
        Tastenreihe, auf Hoehe des Hauptknopfs. Mass 46x44 wie der Knopf im Stylesheet. */
     o.menueGr={ w:46, h:44 };
     const reihenN=zweiReihen?2:4, tasteAussen=x0-vz*((reihenN-1)*(dl+gl)+dl/2);
-    const stickAussen=(links?(dw-Math.max(dw*0.17,Math.max(100,Math.round(k*1.15))*0.6+sL)):Math.max(dw*0.17,Math.max(100,Math.round(k*1.15))*0.6+sL))
+    const stickAussen=(links?(dw-Math.max(dw*0.17,Math.max(100,Math.round(k*1.15))*0.6+sStick)):Math.max(dw*0.17,Math.max(100,Math.round(k*1.15))*0.6+sStick))
       +(links?-1:1)*Math.max(100,Math.round(k*1.15))/2;
     o.menue={ x:(stickAussen+tasteAussen)/2, y:cy };
   } else {
@@ -350,7 +353,7 @@ function rechneAnordnung(p){
   }
   /* Stick: Groesse und Ruhestellung auf der anderen Seite */
   const stickGr=Math.max(100,Math.round(k*1.15));
-  const heimX=Math.max(dw*0.17,stickGr*0.6+sL);
+  const heimX=Math.max(dw*0.17,stickGr*0.6+sStick);
   const heim={ x:links?(dw-heimX):heimX, y:dh-Math.max(rand+sU,0)-stickGr*0.62 };
   /* In der Leiste liegt der Stick ganz unter dem Bild, soweit die Hoehe reicht. */
   if(leiste) heim.y=Math.min(dh-sU-stickGr/2,Math.max(heim.y,leisteOben+stickGr/2+4));
