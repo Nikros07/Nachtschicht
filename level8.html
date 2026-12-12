@@ -469,7 +469,7 @@ function druckSprung(){
   if(S.modus==='titel'){ starte(); return; }
   if(S.modus==='intro'){ S.szeneT+=99; return; }
   if(S.modus==='ende'){ neuesSpiel(); return; }
-  if(S.modus==='pause'){ S.modus='spiel'; return; }
+  if(S.modus==='pause'){ pauseTaste(); return; }   /* zurueck in den Modus vor der Pause, nicht fest 'spiel' */
   if(S.modus==='cutscene'||S.modus==='finale') return;
   sprungPuffer.push(S.t); sprungAn=true;
 }
@@ -502,7 +502,7 @@ addEventListener('keydown',e=>{
   if(keys[e.code]) return; keys[e.code]=true;
   if(['ArrowLeft','KeyA'].includes(e.code)){ e.preventDefault(); linksAn=true; }
   if(['ArrowRight','KeyD'].includes(e.code)){ e.preventDefault(); rechtsAn=true; }
-  if(e.code==='Space'){ e.preventDefault(); druckSprung(); }
+  if(e.code==='Space'){ e.preventDefault(); e.pauseEnde=S&&S.modus==='pause'; druckSprung(); }
   if(['KeyE','Enter'].includes(e.code)){ e.preventDefault(); aktionGehalten=true; druckAktion(); }
 });
 addEventListener('keyup',e=>{ keys[e.code]=false;
@@ -531,7 +531,8 @@ addEventListener('keydown',e=>{
   if(['ShiftLeft','ShiftRight'].includes(e.code)){ e.preventDefault(); if(S) S.blockAn=true; }
   /* Die Ausweichrolle lag bisher NUR auf dem alten Touch-Knopf - auf der
      Tastatur gab es sie im Finale gar nicht. Leertaste wie in Level 3 und 4. */
-  if(e.code==='Space'&&S&&S.modus==='kampf'){ e.preventDefault(); rolleGedrueckt=true; }
+  /* Leertaste, die gerade die Pause beendet hat, rollt nicht zusaetzlich (pauseEnde setzt der Hoerer oben). */
+  if(e.code==='Space'&&S&&S.modus==='kampf'&&!e.pauseEnde){ e.preventDefault(); rolleGedrueckt=true; }
   if(['ArrowUp','KeyW'].includes(e.code)) hochAn=true;
   if(['ArrowDown','KeyS'].includes(e.code)) runterAn=true;
 });
