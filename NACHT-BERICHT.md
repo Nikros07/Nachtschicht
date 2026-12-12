@@ -1,52 +1,64 @@
 # NACHT-BERICHT
 
-Datum: 2026-10-24
-Start-Commit: 09a7bb9
+Datum: 2026-12-12 (Lauf 04:00 UTC, Cloud, Routine „Nacht 5 Uhr: Limit nutzen")
+Start-Commit: `9ff4124` (main) · Branch: `claude/nacht`
 
-## Die vier Prüfungen
+## Vorab: Branch wieder angebunden
 
-| Prüfung | Befehl | Ergebnis |
+`claude/nacht` und `main` hatten keinen gemeinsamen Vorfahren mehr (deshalb brach der Lauf
+vom 10.12. ab). Die Arbeit von `claude/nacht` (zuletzt „Ruf zaehlt", „Tutorials") steckt
+bereits in `main`. Gelöst ohne Force-Push mit `git merge -s ours --allow-unrelated-histories`
+(`970fd15`): Inhalt = `main`, alte Historie bleibt erhalten. Ab jetzt lässt sich
+`claude/nacht` wieder normal nach `main` mergen.
+
+## Prüfungen
+
+| Prüfung | Start | Ende |
 |:--|:--|:--|
-| Syntax/Doppelnamen | `node tools/pruefe.js` | alle 10 Seiten OK |
-| Kampflogik | `node test/kampf.test.js` | 22 bestanden, 0 fehlgeschlagen |
-| Verpuffte Entscheidungen | `node tools/flagcheck.js` | 84 Flags gesamt, 80 wirksam, **0 verloren**, 0 ohne Setzer |
-| Spielbarkeit ohne Browser | `node tools/nachttest.js` | alle Seiten „alles gruen", Exit 0, kein harter Fehler |
+| `node tools/pruefliste.js` | alle 25 grün | **alle 31 grün** (6 neue Testdateien) |
+| `node tools/flagcheck.js` | 84 Flags, 80 wirksam, **0 verloren** | 0 verloren |
+| `node tools/nachttest.js` | alles grün, kein harter Fehler | grün (in der Prüfliste) |
+| Bots | alle 8 gewinnen | alle 8 gewinnen |
 
-Baseline ist grün. `nachttest.js` meldet keinen harten Fehler — Schritt 2 „Baseline
-reparieren" entfällt.
+Nichtstun 300 s (Start): L1 1/165 s · L2 0 · L3 1/34 s · L4 0 · Club 3/49 s · L6 12/291 s ·
+L7 0 · L8 0 · Karte 1/0 s. Gegenüber 24.10.: Club 2/29 s → 3/49 s, Level 8 6/59 s → 0
+(Level 8 startet seit dem Umbau im Gespräch und wartet auf Eingabe – gelesen, nicht gemessen,
+ob das die Ursache ist).
 
-## Nichtstun-Zahlen je Level (300 s)
+## Fertig (gemessen, je ein Commit)
 
-| Level | Ereignisse | Letztes bei | Vergleich mit dem Vortag (2026-10-11) |
-|:--|--:|--:|:--|
-| index.html (Level 1) | 1 | 165 s | stimmt überein |
-| level2.html | 0 | 0 s | stimmt überein |
-| level3.html (Bus) | 1 | 34 s | stimmt überein |
-| level4.html | 0 | 0 s | stimmt überein |
-| level5.html (Club) | 2 | 29 s | stimmt überein |
-| level6.html | 12 | 291 s | stimmt überein |
-| level7.html | 0 | 0 s | stimmt überein |
-| level8.html | 6 | 59 s | stimmt überein |
-| karte.html | 1 | 0 s | stimmt überein |
+- Level 4: P pausiert auch in der Schlange (`e575de6`), neuer Test level4-pause (11).
+- Level 8: Leertaste in der Pause führt zurück in Kampf/Gespräch statt in den Wettlauf
+  (`cd775b8`), E blättert in der Pause nicht mehr (`6b8019a`), neuer Test level8-pause (12).
+- Level 8: Kulissenfarben in der Palette P (`644fc6a`), Bild byte-gleich.
+- Level 8: „Popups während RUNDE-Ansage" – bereits erfüllt (0 Popups in 182 Ansage-Bildern).
+- Level 6: Erinnerungsliste und Wanduhr getrennt (`74b665e`).
+- Level 7: PFANDWURF-Schild frei (`71cb383`); ERLEDIGT-Popup neben statt über der Liste,
+  kein Popup beim Start ohne Crew (`08e8ae7`).
+- Level 5: Raucherecke/Klos/Hinterausgang mit Bodenmuster, leere Zeilen 24-27 % → 7-8 % (`13c97b9`).
+- **Fehler** Speicherstand: `ladeStand()` übernahm kaputte Typen (Absturz, Mut sprang auf 100) (`7eed94c`).
+- **Fehler** Linkshänder-Stick rechnete mit dem falschen Sicherheitsrand (`5332e01`).
+- Neue Tests: nacht (52), mobil (27, 228 Gerätefälle), komfort/FX-Flackerschutz (36), welt (78).
+- Level 2: GRUPPE-Zeile nach der Gruppenwahl (`e91cd1b`); `TUNE.kartonEchoNach` (`1aeacb2`).
+- Stempel BUILD 202612120412 als letzter Commit.
 
-Alle neun Werte decken sich exakt mit dem Bericht vom 11.10. — keine Regression,
-trotz der drei Commits dazwischen (Gameplay Stufe 2, Stufe 3, Gameplay-Plan): die
-neuen Elemente (Musik, Saft, Rang, Pausemenü, Store-Gerüst) ändern das Nichtstun-
-Verhalten der Zufallsläufe nicht.
+## Eve muss prüfen
 
-## Funde
+- Im Browser/am Handy ansehen: Level 5 Bodenmuster hinten (ruhig genug?), Level 6 Liste/Uhr,
+  Level 7 Schild und Popup-Position, Level 8 Pause (P, Leertaste, E).
+- Das Stick/Sprung-Problem hochkant bei Größe GROSS (neu in NACHT-TODO, P2) am echten Telefon.
+- Danach `claude/nacht` nach `main` mergen, wenn es passt (Live-Seite).
 
-Keine neuen, belegten Funde. `flagcheck.js` zeigt weiterhin 3 nie gelesene
-Beziehungen (HAUSMEISTER, DER LAUTE, DIE FRAU) — das sind laut `NACHT-TODO.md`
-keine Crew-Figuren, sondern Nebenfiguren ohne Abspann-Zeile; unverändert zum
-Stand vom 11.10. „Verloren" weiterhin 0; Flags gesamt und wirksam sind gegenüber
-dem 11.10. (82/78) leicht gestiegen (84/80) — passt zu den zwei zusätzlichen
-Gameplay-Commits seither, kein Fund.
+## Entscheidungen
+
+| Projekt | Frage | Empfehlung |
+|:--|:--|:--|
+| Nachtschicht | Level 2 Trikot-Meldung: es gibt kein Trikot-Objekt, nur die Cutscene. Trotzdem einbauen? | Eine Cutscene-Karte nach „MORITZ: EBEN. DAS BRINGT GLUECK.": `MORITZ: NUMMER 7. GROESSE 140. ES HAELT.` (+2,4 s) |
+| Nachtschicht | Level 5 Mia-Noten: derselbe Satz nach jeder Antwort widerspricht freundlichen Antworten. Einmal oder je Antwort (dann Texte nötig)? | Einmal, im Knoten `spruch`: `Ernsthaft? Das ist dein erster Satz? Drei von zehn.` |
+| Nachtschicht | Hochkant GROSS: Stick kleiner oder Sprung-Knopf höher? | Sprung-Knopf höher setzen (Stick-Größe ist die Wahl der Spielerin) |
+| Nachtschicht | `routinen/nacht.md` nennt Einzelbefehle mit alten Zahlen – die Routine darf das nicht ändern | Von Hand auf `node tools/pruefliste.js` umstellen; Schritt 0 bei getrennter Historie mit `merge -s ours` lösen |
 
 ## Nicht geprüft
 
-Wie in `routinen/nacht.md` vorgeschrieben: **Pixel, leere Bildzeilen, Layout, Ton,
-`runner.html`, echte Geräte.** `nachttest.js` gibt je Level einen „leere Bildzeilen"-Wert
-aus („Naeherung") — das ist keine Pixelmessung, sondern eine grobe Schätzung des
-Zufallslaufs, und wird hier nicht als Ergebnis gemeldet. Nichts davon wurde geschätzt
-oder als grün gemeldet.
+Ton, echte Geräte, `runner.html` im Browser. Screenshots kamen aus headless Chromium
+(Level 5/6/7), nicht vom echten Gerät.
