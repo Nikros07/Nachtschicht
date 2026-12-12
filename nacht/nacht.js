@@ -32,20 +32,27 @@ const STAND_VORLAGE={
 
 function tiefKopie(o){ return JSON.parse(JSON.stringify(o)); }
 
+/* Nur echte Objekte, Listen und Zahlen uebernehmen: ein kaputter oder von Hand veraenderter
+   Stand ("text", {"gesehen":"X"}, {"werte":{"mut":"50"}}) darf spaeter weder push zum Absturz
+   bringen noch aus +5 ein "505" (= 100) machen (test/nacht.test.js). */
+const standObjekt=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
+function standZahlen(x){ const r={};
+  for(const [k,z] of Object.entries(standObjekt(x))) if(typeof z==='number'&&isFinite(z)) r[k]=z;
+  return r; }
 function ladeStand(){
   let s;
-  try{ s=JSON.parse(localStorage.getItem(STAND_KEY))||{}; }catch(e){ s={}; }
+  try{ s=standObjekt(JSON.parse(localStorage.getItem(STAND_KEY))); }catch(e){ s={}; }
   const v=tiefKopie(STAND_VORLAGE);
   /* flach auffuellen, damit neue Felder alte Staende nicht kaputtmachen */
   const st={...v,...s};
-  st.werte={...v.werte,...(s.werte||{})};
-  st.beziehung={...(s.beziehung||{})};
-  st.inventar={...(s.inventar||{})};
-  st.flags={...(s.flags||{})};
-  st.gesehen=s.gesehen||[];
-  st.knotenBest={...(s.knotenBest||{})};
+  st.werte={...v.werte,...standZahlen(s.werte)};
+  st.beziehung=standZahlen(s.beziehung);
+  st.inventar=standZahlen(s.inventar);
+  st.flags={...standObjekt(s.flags)};
+  st.gesehen=Array.isArray(s.gesehen)?s.gesehen:[];
+  st.knotenBest={...standObjekt(s.knotenBest)};
   st.momenteBest=Array.isArray(s.momenteBest)?s.momenteBest:[];
-  st.nachrichten=s.nachrichten||[];
+  st.nachrichten=Array.isArray(s.nachrichten)?s.nachrichten:[];
   return st;
 }
 let NACHT=ladeStand();
