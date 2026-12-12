@@ -1166,11 +1166,12 @@ function zeichneFlur(){
     ctx.globalAlpha=1;
   }
 
-  /* Wanduhren: alle stehen auf 17:30 */
+  /* Wanduhren: alle stehen auf 17:30. Rahmen y 36-46: unter der Erinnerungsliste
+     (endet y 33), sonst lief jede Uhr beim Scrollen unter BIBLIOTHEK durch. */
   for(const ux of UHREN){
-    ctx.fillStyle='#0d0a14'; ctx.fillRect(ux-12,34,24,11);
-    ctx.fillStyle='#d8d2c0'; ctx.fillRect(ux-11,35,22,9);
-    text(UHR_ZEIT,ux-textW(UHR_ZEIT)/2,37,'#1d1830');
+    ctx.fillStyle='#0d0a14'; ctx.fillRect(ux-12,36,24,11);
+    ctx.fillStyle='#d8d2c0'; ctx.fillRect(ux-11,37,22,9);
+    text(UHR_ZEIT,ux-textW(UHR_ZEIT)/2,39,'#1d1830');
   }
 
   const liste=[];
@@ -1263,12 +1264,13 @@ function hud(){
     ctx.fillRect(kx,ky,Math.round(kw*k),3);
     text(S.ruht?'AUSRUHEN':'WACH',kx+kw-textW(S.ruht?'AUSRUHEN':'WACH'),ky+6,P.dunkel); }
 
-  let y=16;
+  /* Erinnerungsliste y 15-33 (Zeilenabstand 7): bleibt ueber der Uhrenreihe (y 36). */
+  let y=15;
   for(const a of AUFGABEN){
     const ok=!!S.erledigt[a.id];
     text(ok?'X':'-',6,y,ok?P.gruen:P.dunkel);
     text(a.text,14,y,ok?P.dunkel:P.weiss);
-    y+=8;
+    y+=7;
   }
   if(alleErinnerungen()&&Math.floor(S.t*2)%2===0) textC('GEH ZU LEA >>>',H-42,P.gold);
   zeichneGespraech();
