@@ -287,6 +287,9 @@ const TUNE = {
     rohre:         [30,100],
     kaefig:        [1240,1300],
     notausgang:    [1342,64,18,9],
+    /* Boden der hinteren Bereiche: Fugenraster statt fast unsichtbarer Dielen (sonst 23-27 % leere
+       Bildzeilen gegen 9-14 % vorn). Je Bereich: Breite, Hoehe, versetzt (Verband), Fugenfarbe. */
+    bodenMuster:   { RAUCHERECKE:[12,6,true,'#ffffff10'], KLOS:[8,8,false,'#ffffff12'], HINTERAUSGANG:[28,10,true,'#ffffff0e'] },
   },
 
   rang: {
@@ -1859,6 +1862,11 @@ function ortEbene5(){
     }
     /* Boden: Dielen mit Fugen ueberall, auf der Tanzflaeche Kacheln (unten) */
     for(const o of ORTE){ if(o.fliesen) continue;
+      const m=O.bodenMuster[o.name];
+      if(m){ const [mb,mh,verband,fc]=m;   // Pflaster / Kacheln / Betonplatten
+        for(let z=0,y=hi+1;y<H;z++,y+=mh){ r(o.von,y+mh-1,o.bis-o.von,1,fc);
+          for(let x=o.von+(verband&&(z&1)?mb>>1:0);x<o.bis;x+=mb) r(x,y,1,mh-1,fc); }
+        continue; }
       for(let y=hi+9;y<H;y+=9) for(let x=o.von+((y>>1)%14);x<o.bis;x+=14) r(x,y,7,1,'#00000033'); }
 
     /* ---- EINGANG (0-170): Portal mit Strassenlicht, Garderobe, Seil, Polaroids */
