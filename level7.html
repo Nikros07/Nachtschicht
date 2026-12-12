@@ -1233,8 +1233,11 @@ function zeichneSzene(){
   liste.push({t:PFANDWURF.t, mal:()=>{
     const y=bodenY(PFANDWURF.t)-SPR.pfand.length;
     sprite(SPR.pfand,PFANDWURF.x-1,y);
-    if(Math.abs(PFANDWURF.x-S.x)<60) text('PFANDWURF',PFANDWURF.x-textW('PFANDWURF')/2,y-9,P.dim);
-    if(naechst&&naechst.obj===PFANDWURF&&blink) text(aktionsMarke(),PFANDWURF.x-1,y-17,P.gold); }});
+    /* Schild und Taste in Kopfhoehe einer Figur (wie bei figur()): wer zielt, steht genau hier
+       und wird nach dem Stand gezeichnet - knapp ueber der Flasche lag PFANDWURF hinter ihm. */
+    const kopf=bodenY(PFANDWURF.t)-SPR.steh.length;
+    if(Math.abs(PFANDWURF.x-S.x)<60) text('PFANDWURF',PFANDWURF.x-textW('PFANDWURF')/2,kopf-9,P.dim);
+    if(naechst&&naechst.obj===PFANDWURF&&blink) text(aktionsMarke(),PFANDWURF.x-1,kopf-16,P.gold); }});
   liste.push({t:PFANDKISTE.t, mal:()=>{
     const y=bodenY(PFANDKISTE.t)-SPR.kiste.length;
     outline(SPR.kiste,PFANDKISTE.x-10,y,1,.5); sprite(SPR.kiste,PFANDKISTE.x-10,y); }});
